@@ -6,7 +6,6 @@
   <title>Rekap Keuangan</title>
   <meta name="claude:viewport-fit-sides" content="cover">
   
-  <!-- Google Fonts -->
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@700&display=swap">
   
   <style>
@@ -18,7 +17,6 @@
       box-sizing: border-box;
       padding-top: env(safe-area-inset-top, 0px);
       
-      /* Light Theme */
       --bg: #f4f7f9;
       --card: #ffffff;
       --line: #e2e8f0;
@@ -32,12 +30,10 @@
       --bad: #ef4444;
       --warn: #f59e0b;
       
-      /* Shadows */
       --shadow: 0 2px 4px -1px rgb(0 0 0 / 0.05), 0 1px 2px -1px rgb(0 0 0 / 0.05);
       --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
     }
 
-    /* Dark Theme (Otomatis via sistem) */
     @media (prefers-color-scheme: dark) {
       :root:not([data-theme="light"]) {
         --bg: #0f172a;
@@ -61,9 +57,7 @@
     /* =========================================
        2. BASE & TYPOGRAPHY
        ========================================= */
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
 
     body {
       margin: 0;
@@ -88,36 +82,12 @@
       margin-bottom: 16px;
     }
 
-    h1 {
-      font-size: 20px;
-      margin: 0;
-      font-weight: 700;
-      letter-spacing: -0.5px;
-    }
+    h1 { font-size: 20px; margin: 0; font-weight: 700; letter-spacing: -0.5px; }
+    h2 { font-size: 14px; margin: 0 0 10px; font-weight: 700; }
+    header span, .mut, .demo { color: var(--mut); font-size: 11px; font-weight: 500; }
 
-    h2 {
-      font-size: 14px;
-      margin: 0 0 10px;
-      font-weight: 700;
-    }
-
-    header span, .mut, .demo {
-      color: var(--mut);
-      font-size: 11px;
-      font-weight: 500;
-    }
-
-    .stack {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    b, strong {
-      font-variant-numeric: tabular-nums;
-      font-weight: 700;
-    }
-
+    .stack { display: flex; flex-direction: column; gap: 12px; }
+    b, strong { font-variant-numeric: tabular-nums; font-weight: 700; }
     .good { color: var(--good); }
     .bad { color: var(--bad); }
     .warn { color: var(--warn); }
@@ -141,334 +111,96 @@
     .stack > *:nth-child(4) { animation-delay: 0.08s; }
 
     .intro {
-      position: fixed;
-      inset: 0;
-      z-index: 100;
-      pointer-events: none;
-      background: #070B1F;
-      color: #F2F4FF;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 18px;
+      position: fixed; inset: 0; z-index: 100; pointer-events: none;
+      background: #070B1F; color: #F2F4FF;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px;
       clip-path: circle(150% at 50% 50%);
       animation: open .7s 1.7s cubic-bezier(.7, 0, .2, 1) forwards;
     }
 
-    @keyframes open {
-      to { clip-path: circle(0% at 50% 50%); visibility: hidden; }
-    }
+    @keyframes open { to { clip-path: circle(0% at 50% 50%); visibility: hidden; } }
 
-    .brand {
-      font: 700 34px/1.1 'Space Grotesk', sans-serif;
-      letter-spacing: -.02em;
-    }
-
+    .brand { font: 700 34px/1.1 'Space Grotesk', sans-serif; letter-spacing: -.02em; }
     .init { color: #BAC1E3; }
+    .piece { animation: snap .7s cubic-bezier(.3, 1.6, .5, 1) both; }
+    @keyframes snap { from { opacity: 0; translate: var(--dx) var(--dy); rotate: 90deg; } }
+    
+    .load { width: 180px; height: 6px; border-radius: 3px; background: #FF7A45; transform-origin: left; animation: fill 1.5s ease-in-out both; }
+    @keyframes fill { from { transform: scaleX(0); } }
 
-    .piece {
-      animation: snap .7s cubic-bezier(.3, 1.6, .5, 1) both;
-    }
-
-    @keyframes snap {
-      from { opacity: 0; translate: var(--dx) var(--dy); rotate: 90deg; }
-    }
-
-    .load {
-      width: 180px;
-      height: 6px;
-      border-radius: 3px;
-      background: #FF7A45;
-      transform-origin: left;
-      animation: fill 1.5s ease-in-out both;
-    }
-
-    @keyframes fill {
-      from { transform: scaleX(0); }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .intro { display: none; }
-    }
+    @media (prefers-reduced-motion: reduce) { .intro { display: none; } }
 
     /* =========================================
        4. KOMPONEN UI (TOMBOL, INPUT, KARTU)
        ========================================= */
     button, input, select, textarea {
-      font: inherit;
-      color: inherit;
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      padding: 10px 12px;
-      min-width: 0;
-      transition: all 0.2s ease;
+      font: inherit; color: inherit; background: var(--card);
+      border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px;
+      min-width: 0; transition: all 0.2s ease;
     }
 
-    button {
-      cursor: pointer;
-      font-weight: 600;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-    }
-
-    button.pri {
-      background: var(--acc);
-      color: var(--on);
-      border-color: var(--acc);
-      box-shadow: 0 2px 8px rgba(37, 99, 235, 0.25);
-    }
-
+    button { cursor: pointer; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 6px; }
+    button.pri { background: var(--acc); color: var(--on); border-color: var(--acc); box-shadow: 0 2px 8px rgba(37, 99, 235, 0.25); }
     button.pri:active { transform: scale(0.97); }
-
-    button.link {
-      border: 0;
-      background: none;
-      color: var(--acc);
-      padding: 2px 4px;
-      box-shadow: none;
-    }
-
+    button.link { border: 0; background: none; color: var(--acc); padding: 2px 4px; box-shadow: none; }
     button.link.bad { color: var(--bad); }
+    
+    .wide { width: 100%; margin-top: 8px; }
+    
+    input, select { width: 100%; margin-bottom: 12px; background: var(--bg); border: 1px solid transparent; font-size: 14px; }
+    input:focus, select:focus { outline: none; border-color: var(--acc); background: var(--card); box-shadow: 0 0 0 3px var(--soft); }
 
-    .wide {
-      width: 100%;
-      margin-top: 8px;
-    }
-
-    input, select {
-      width: 100%;
-      margin-bottom: 12px;
-      background: var(--bg);
-      border: 1px solid transparent;
-      font-size: 14px;
-    }
-
-    input:focus, select:focus {
-      outline: none;
-      border-color: var(--acc);
-      background: var(--card);
-      box-shadow: 0 0 0 3px var(--soft);
-    }
-
-    .card {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      padding: 16px;
-      box-shadow: var(--shadow);
-    }
-
-    .head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px; box-shadow: var(--shadow); }
+    
+    .head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
     .head h2 { margin: 0; }
 
-    .row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      padding: 10px 0;
-      border-bottom: 1px solid var(--line);
-      font-variant-numeric: tabular-nums;
-      font-size: 13px;
-    }
-
+    .row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums; font-size: 13px; }
     .row:last-child { border: 0; padding-bottom: 0; }
     .row:first-child { padding-top: 0; }
     .row > * { min-width: 0; overflow-wrap: anywhere; }
 
-    label {
-      display: block;
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--mut);
-      margin-bottom: 4px;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-    }
+    label { display: block; font-size: 11px; font-weight: 600; color: var(--mut); margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.5px; }
 
     /* =========================================
        5. HERO CARD & GRAFIK (SPARKLINE)
        ========================================= */
-    .hero {
-      background: var(--hero);
-      color: #fff;
-      border-radius: 20px;
-      padding: 20px;
-      box-shadow: var(--shadow-lg);
-      position: relative;
-      overflow: hidden;
-    }
-
-    .hero::after {
-      content: '';
-      position: absolute;
-      top: -50%;
-      right: -20%;
-      width: 150px;
-      height: 150px;
-      background: rgba(255, 255, 255, 0.1);
-      border-radius: 50%;
-      filter: blur(30px);
-    }
-
-    .hero > span {
-      font-size: 13px;
-      opacity: 0.9;
-      font-weight: 500;
-      display: block;
-      margin-bottom: 2px;
-      position: relative;
-      z-index: 2;
-    }
-
-    .hero > strong {
-      display: block;
-      font-size: 34px;
-      font-weight: 700;
-      letter-spacing: -1px;
-      line-height: 1.1;
-      margin-bottom: 6px;
-      position: relative;
-      z-index: 2;
-    }
-
-    .hero .trio {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      margin-top: 16px;
-      border-top: 1px solid rgba(255, 255, 255, 0.2);
-      padding-top: 12px;
-      position: relative;
-      z-index: 2;
-    }
-
+    .hero { background: var(--hero); color: #fff; border-radius: 20px; padding: 20px; box-shadow: var(--shadow-lg); position: relative; overflow: hidden; }
+    .hero::after { content: ''; position: absolute; top: -50%; right: -20%; width: 150px; height: 150px; background: rgba(255, 255, 255, 0.1); border-radius: 50%; filter: blur(30px); }
+    
+    .hero > span { font-size: 13px; opacity: 0.9; font-weight: 500; display: block; margin-bottom: 2px; position: relative; z-index: 2; }
+    .hero > strong { display: block; font-size: 34px; font-weight: 700; letter-spacing: -1px; line-height: 1.1; margin-bottom: 6px; position: relative; z-index: 2; }
+    
+    .hero .trio { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 16px; border-top: 1px solid rgba(255, 255, 255, 0.2); padding-top: 12px; position: relative; z-index: 2; }
     .trio div { display: flex; flex-direction: column; }
     .trio span { font-size: 11px; opacity: 0.8; }
     .trio b { font-size: 14px; margin-top: 2px; }
-
-    .sparkline {
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      width: 100%;
-      height: 50px;
-      opacity: 0.25;
-      z-index: 1;
-    }
+    
+    .sparkline { position: absolute; bottom: 0; left: 0; width: 100%; height: 50px; opacity: 0.25; z-index: 1; }
 
     /* =========================================
        6. KOMPONEN TAMBAHAN
        ========================================= */
-    .insight-box {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 12px 16px;
-      box-shadow: var(--shadow);
-      margin-bottom: 2px;
-    }
-
-    .insight-box .ic-wrap {
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      display: grid;
-      place-items: center;
-      flex: none;
-      background: var(--soft);
-      color: var(--acc);
-    }
-
+    .insight-box { display: flex; align-items: center; gap: 12px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 12px 16px; box-shadow: var(--shadow); margin-bottom: 2px; }
+    .insight-box .ic-wrap { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; flex: none; background: var(--soft); color: var(--acc); }
     .insight-box .ic-wrap.good { background: color-mix(in srgb, var(--good) 15%, var(--card)); color: var(--good); }
     .insight-box .ic-wrap.bad { background: color-mix(in srgb, var(--bad) 15%, var(--card)); color: var(--bad); }
     .insight-box .ic-wrap.warn { background: color-mix(in srgb, var(--warn) 15%, var(--card)); color: var(--warn); }
+    .insight-box p { margin: 0; font-size: 12px; line-height: 1.4; color: var(--fg); font-weight: 500; }
 
-    .insight-box p {
-      margin: 0;
-      font-size: 12px;
-      line-height: 1.4;
-      color: var(--fg);
-      font-weight: 500;
-    }
-
-    .bar {
-      height: 6px;
-      background: var(--soft);
-      border-radius: 3px;
-      overflow: hidden;
-      margin: 8px 0;
-    }
-
-    .bar i {
-      display: block;
-      height: 100%;
-      max-width: 100%;
-      background: var(--acc);
-      border-radius: 3px;
-      transition: width 0.8s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
+    .bar { height: 6px; background: var(--soft); border-radius: 3px; overflow: hidden; margin: 8px 0; }
+    .bar i { display: block; height: 100%; max-width: 100%; background: var(--acc); border-radius: 3px; transition: width 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
     .hero .bar { background: rgba(255, 255, 255, 0.2); }
     .hero .bar i { background: #60a5fa; }
 
-    .act {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-    }
-
-    .act button {
-      flex-direction: column;
-      gap: 4px;
-      font-size: 11px;
-      padding: 12px 4px;
-      border-radius: 14px;
-      background: var(--card);
-      box-shadow: var(--shadow);
-      border: 1px solid var(--line);
-    }
-
+    .act { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .act button { flex-direction: column; gap: 4px; font-size: 11px; padding: 12px 4px; border-radius: 14px; background: var(--card); box-shadow: var(--shadow); border: 1px solid var(--line); }
     .act button:active { background: var(--soft); }
-
-    .dotic {
-      display: grid;
-      place-items: center;
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
-      background: var(--soft);
-      color: var(--acc);
-      margin-bottom: 4px;
-    }
-
+    .dotic { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 10px; background: var(--soft); color: var(--acc); margin-bottom: 4px; }
     .dotic.keluar { color: var(--bad); background: color-mix(in srgb, var(--bad) 10%, var(--card)); }
     .dotic.masuk { color: var(--good); background: color-mix(in srgb, var(--good) 10%, var(--card)); }
 
-    .alert {
-      border-radius: 12px;
-      padding: 12px;
-      display: flex;
-      gap: 10px;
-      align-items: flex-start;
-      font-size: 12px;
-      margin-bottom: 2px;
-    }
-
+    .alert { border-radius: 12px; padding: 12px; display: flex; gap: 10px; align-items: flex-start; font-size: 12px; margin-bottom: 2px; }
     .alert svg { width: 18px; height: 18px; flex: none; margin-top: 1px; }
     .alert.bad { color: var(--bad); background: color-mix(in srgb, var(--bad) 10%, var(--card)); border: 1px solid color-mix(in srgb, var(--bad) 20%, var(--card)); }
     .alert.warn { color: var(--warn); background: color-mix(in srgb, var(--warn) 10%, var(--card)); border: 1px solid color-mix(in srgb, var(--warn) 20%, var(--card)); }
@@ -477,54 +209,11 @@
     /* =========================================
        7. NAVBAR (BOTTOM NAVIGATION)
        ========================================= */
-    nav {
-      position: fixed;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      background: var(--card);
-      border-top: 1px solid var(--line);
-      padding: 6px 4px;
-      z-index: 30;
-      box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.05);
-      align-items: end;
-    }
-
-    nav button {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 2px;
-      border: 0;
-      background: none;
-      color: var(--mut);
-      padding: 4px 0;
-      font-size: 10px;
-      box-shadow: none;
-      border-radius: 0;
-    }
-
+    nav { position: fixed; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: repeat(5, 1fr); background: var(--card); border-top: 1px solid var(--line); padding: 6px 4px; z-index: 30; box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.05); align-items: end; }
+    nav button { display: flex; flex-direction: column; align-items: center; gap: 2px; border: 0; background: none; color: var(--mut); padding: 4px 0; font-size: 10px; box-shadow: none; border-radius: 0; }
     nav button.sel { color: var(--acc); }
-
     nav .fab { position: relative; }
-    nav .fab .ic {
-      position: absolute;
-      top: -24px;
-      width: 48px;
-      height: 48px;
-      padding: 0;
-      border-radius: 50%;
-      background: var(--acc);
-      color: var(--on);
-      display: grid;
-      place-items: center;
-      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.4);
-      border: 3px solid var(--card);
-      transition: transform 0.2s;
-    }
-
+    nav .fab .ic { position: absolute; top: -24px; width: 48px; height: 48px; padding: 0; border-radius: 50%; background: var(--acc); color: var(--on); display: grid; place-items: center; box-shadow: 0 4px 14px rgba(37, 99, 235, 0.4); border: 3px solid var(--card); transition: transform 0.2s; }
     nav .fab:active .ic { transform: scale(0.9); }
     nav .fab .ic svg { width: 24px; height: 24px; }
     nav .fab span { margin-top: 24px; font-weight: 700; }
@@ -532,79 +221,19 @@
     /* =========================================
        8. FORM, TABEL, & UTILITAS LAINNYA
        ========================================= */
-    .money {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      border-bottom: 2px solid var(--line);
-      margin-bottom: 16px;
-      font-size: 20px;
-      font-weight: 600;
-      color: var(--mut);
-    }
-
-    .money input {
-      border: 0;
-      background: none;
-      color: var(--fg);
-      font-size: 36px;
-      font-weight: 700;
-      margin: 0;
-      padding: 6px 0;
-      box-shadow: none;
-    }
-
+    .money { display: flex; align-items: center; gap: 12px; border-bottom: 2px solid var(--line); margin-bottom: 16px; font-size: 20px; font-weight: 600; color: var(--mut); }
+    .money input { border: 0; background: none; color: var(--fg); font-size: 36px; font-weight: 700; margin: 0; padding: 6px 0; box-shadow: none; }
     .money input:focus { background: none; }
 
-    .seg {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 4px;
-      background: var(--bg);
-      border-radius: 10px;
-      padding: 4px;
-      margin-bottom: 12px;
-    }
+    .seg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; background: var(--bg); border-radius: 10px; padding: 4px; margin-bottom: 12px; }
+    .seg button { border: 0; background: none; color: var(--mut); padding: 8px 4px; font-size: 12px; border-radius: 8px; box-shadow: none; }
+    .seg button.sel { background: var(--card); color: var(--fg); box-shadow: var(--shadow); }
 
-    .seg button {
-      border: 0;
-      background: none;
-      color: var(--mut);
-      padding: 8px 4px;
-      font-size: 12px;
-      border-radius: 8px;
-      box-shadow: none;
-    }
-
-    .seg button.sel {
-      background: var(--card);
-      color: var(--fg);
-      box-shadow: var(--shadow);
-    }
-
-    .empty-state {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 20px 10px;
-      text-align: center;
-      color: var(--mut);
-    }
-
-    .empty-state svg {
-      width: 60px;
-      height: 60px;
-      margin-bottom: 8px;
-      opacity: 0.4;
-      stroke: currentColor;
-      fill: none;
-      stroke-width: 1.5;
-    }
-
+    .empty-state { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 20px 10px; text-align: center; color: var(--mut); }
+    .empty-state svg { width: 60px; height: 60px; margin-bottom: 8px; opacity: 0.4; stroke: currentColor; fill: none; stroke-width: 1.5; }
     .empty-state p { margin: 0; font-size: 12px; font-weight: 500; }
 
-    /* Donut Chart */
+    /* Donut Chart (Bulanan) */
     .donut-container { display: flex; align-items: center; gap: 16px; margin-bottom: 8px; }
     .donut-svg { width: 100px; height: 100px; flex: none; transform: rotate(-90deg); }
     .donut-svg circle { fill: none; stroke-width: 14; }
@@ -617,92 +246,42 @@
     .pill { background: var(--soft); color: var(--acc); border-radius: 20px; padding: 2px 8px; font-size: 10px; font-weight: 700; white-space: nowrap; }
     .pill.ok { color: var(--good); background: color-mix(in srgb, var(--good) 10%, var(--card)); }
     .pill.bad { color: var(--bad); background: color-mix(in srgb, var(--bad) 10%, var(--card)); }
-    
     .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; background: var(--bg); border-radius: 12px; padding: 10px; margin: 12px 0; }
     .stats div { display: flex; flex-direction: column; }
     .stats span { font-size: 10px; color: var(--mut); font-weight: 600; }
     .stats b { font-size: 12px; margin-top: 2px; }
-    
     .amount strong { font-size: 24px; letter-spacing: -0.5px; }
-    
     details summary { cursor: pointer; color: var(--acc); font-weight: 600; margin-top: 10px; font-size: 13px; }
     details[open] summary { margin-bottom: 12px; border-bottom: 1px solid var(--line); padding-bottom: 10px; }
-    
-    #msg {
-      position: fixed;
-      left: 16px;
-      right: 16px;
-      bottom: calc(85px);
-      max-width: 440px;
-      margin: 0 auto;
-      z-index: 40;
-      background: var(--fg);
-      color: var(--bg);
-      border-radius: 12px;
-      padding: 12px 16px;
-      min-height: 0;
-      box-shadow: var(--shadow-lg);
-      font-weight: 500;
-      font-size: 13px;
-    }
+
+    #msg { position: fixed; left: 16px; right: 16px; bottom: calc(85px); max-width: 440px; margin: 0 auto; z-index: 40; background: var(--fg); color: var(--bg); border-radius: 12px; padding: 12px 16px; min-height: 0; box-shadow: var(--shadow-lg); font-weight: 500; font-size: 13px; }
     #msg:empty { display: none; }
 
     .demo { display: flex; justify-content: space-between; align-items: center; gap: 8px; background: var(--soft); border-radius: 10px; padding: 6px 10px; color: var(--fg); font-size: 12px; margin-bottom: 10px; border: 1px solid color-mix(in srgb, var(--acc) 20%, var(--card)); }
-    
     .logo-icon { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 8px; background: linear-gradient(135deg, var(--acc), #60a5fa); color: #fff; flex: none; margin-right: 10px; box-shadow: 0 2px 8px rgba(37, 99, 235, 0.3); }
     .logo-icon svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
     .h-title { display: flex; align-items: center; }
-    
     .tx { justify-content: flex-start; }
     .tname { flex: 1; display: flex; flex-direction: column; font-weight: 600; font-size: 13px; }
     .tname small { color: var(--mut); font-weight: 500; font-size: 10px; margin-top: 1px; }
-    
     .ic { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 
     /* =========================================
        9. CUSTOM MODAL (POP-UP)
        ========================================= */
-    .modal-overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.6);
-      backdrop-filter: blur(4px);
-      z-index: 50;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.3s ease;
-    }
+    .modal-overlay { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.6); backdrop-filter: blur(4px); z-index: 50; display: flex; align-items: center; justify-content: center; padding: 20px; opacity: 0; pointer-events: none; transition: opacity 0.3s ease; }
     .modal-overlay.show { opacity: 1; pointer-events: auto; }
-    
-    .modal-content {
-      background: var(--card);
-      border-radius: 20px;
-      padding: 20px;
-      width: 100%;
-      max-width: 340px;
-      box-shadow: var(--shadow-lg);
-      transform: translateY(20px);
-      transition: transform 0.3s ease;
-    }
+    .modal-content { background: var(--card); border-radius: 20px; padding: 20px; width: 100%; max-width: 340px; box-shadow: var(--shadow-lg); transform: translateY(20px); transition: transform 0.3s ease; }
     .modal-overlay.show .modal-content { transform: translateY(0); }
     .modal-content h3 { margin: 0 0 6px; font-size: 16px; font-weight: 700; }
     .modal-desc { color: var(--mut); font-size: 12px; margin-bottom: 16px; display: block; }
-    .modal-input {
-      width: 100%; font-size: 24px; font-weight: 700;
-      padding: 10px 0; border: 0; border-bottom: 2px solid var(--line);
-      background: transparent; border-radius: 0; margin-bottom: 20px; color: var(--fg);
-    }
+    .modal-input { width: 100%; font-size: 24px; font-weight: 700; padding: 10px 0; border: 0; border-bottom: 2px solid var(--line); background: transparent; border-radius: 0; margin-bottom: 20px; color: var(--fg); }
     .modal-input:focus { outline: none; border-color: var(--acc); background: transparent; box-shadow: none; }
     .modal-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
   </style>
 </head>
 <body>
 
-  <!-- SPLASH SCREEN (ANIMASI AWAL) -->
   <div class="intro" id="intro" aria-hidden="true">
     <svg width="120" height="120" viewBox="0 0 48 48" overflow="visible">
       <rect class="piece" style="--dx:-60px;--dy:-60px" x="2" y="2" width="20" height="20" rx="3" fill="#4C66FF"/>
@@ -715,7 +294,6 @@
     <div class="load"></div>
   </div>
 
-  <!-- HEADER & KONTEN UTAMA -->
   <main>
     <header>
       <div class="h-title">
@@ -734,7 +312,6 @@
   
   <div id="msg" role="status"></div>
 
-  <!-- CUSTOM MODAL HTML -->
   <div id="modal" class="modal-overlay">
     <div class="modal-content">
       <h3 id="modal-title">Judul</h3>
@@ -747,25 +324,19 @@
     </div>
   </div>
 
-  <!-- NAVBAR BAWAH -->
   <nav id="nav"></nav>
 
-  <!-- =========================================
-       JAVASCRIPT LOGIC
-       ========================================= -->
   <script>
-    // 1. KONFIGURASI & STATE GLOBAL
     const KEY = 'rekap-v5';
     let WAL = ['Cash'];
     let S;
     let tab = 'Beranda';
     let kind = 'keluar';
-    let day = today();
-    let month = today().slice(0, 7);
+    let day;
+    let month;
     let sure = false;
     let modalCallback = null;
 
-    // 2. FUNGSI UTILITAS (TANGGAL & FORMAT)
     const $ = id => document.getElementById(id);
     const iso = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
     const dt = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d || 1); };
@@ -782,7 +353,6 @@
     const angka = id => Number($(id).value.replace(/\D/g, ''));
     const say = m => { const e = $('msg'); clearTimeout(say.t); e.textContent = m; if (m) say.t = setTimeout(() => e.textContent = '', 4000); };
     
-    // 3. LOGIKA APLIKASI (SALDO & TRANSAKSI)
     const kosong = () => ({ siap: false, demo: false, next: 1, tx: [], arsip: {}, wal: ['Cash'], awal: { Cash: 0 }, nama: '', setor: [], limit: 0, cfg: { hari: 7 }, pos: [], tagihan: [], daruratPct: 10, darurat: 0, daruratTarget: 0 });
     const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
     const effect = (x, w) => x.g === 'pindah' ? (x.w === w ? -x.n : 0) + (x.to === w ? x.n : 0) : x.w !== w ? 0 : x.g === 'masuk' ? x.n : -x.n;
@@ -795,7 +365,6 @@
     const push = x => S.tx.push({ id: S.next++, ...x });
     const stash = (p, n) => { p.saved += n; S.setor.push({ p: p.id, d: today(), n }); };
     
-    // 4. PEMBERSIHAN DATA LAMA (ARSIP)
     function bersihkan() {
       const batas = addMonths(today().slice(0, 7) + '-01', -2);
       S.tx.filter(x => x.d < batas).forEach(x => {
@@ -809,7 +378,6 @@
       S.setor = S.setor.filter(x => x.d === today());
     }
     
-    // 5. KALKULASI GOAL & TAGIHAN
     const todaySet = p => sum(S.setor.filter(x => x.p === p.id && x.d === today()));
     function need(p) {
       const days = Math.max(0, Math.round((dt(p.due) - dt(today())) / 864e5));
@@ -825,7 +393,6 @@
     };
     const salam = () => { const h = new Date().getHours(); return h < 4 ? 'Selamat malam' : h < 11 ? 'Selamat pagi' : h < 15 ? 'Selamat siang' : h < 19 ? 'Selamat sore' : 'Selamat malam'; };
 
-    // 6. SISTEM SARAN & INSIGHT (VISUAL)
     function saran() {
       const out = S.tx.filter(x => isOut(x) && x.g !== 'pos'), ym = today().slice(0, 7);
       const hari = sum(out.filter(x => x.d === today())), bulan = sum(out.filter(x => x.d.startsWith(ym)));
@@ -854,6 +421,32 @@
         return `${x},${y}`;
       }).join(' ');
       return `<svg class="sparkline" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0,100 L${pts.replace(/ /g, ' L')} L100,100 Z" fill="rgba(255,255,255,0.15)"/><polyline points="${pts}" fill="none" stroke="rgba(255,255,255,0.8)" stroke-width="2" stroke-linejoin="round"/></svg>`;
+    }
+
+    function getHomeChart() {
+      const days = Array.from({ length: 7 }, (_, i) => addDays(today(), -6 + i));
+      const data = days.map(d => {
+        const out = S.tx.filter(x => x.d === d && isOut(x)).reduce((t, x) => t + x.n, 0);
+        return { d, out };
+      });
+      const max = Math.max(1, ...data.map(d => d.out));
+      let bars = '';
+      
+      data.forEach((item) => {
+        const h = (item.out / max) * 100;
+        const label = dt(item.d).getDate();
+        const isToday = item.d === today();
+        const color = isToday ? 'var(--acc)' : 'var(--bad)';
+        bars += `
+          <div style="display:flex; flex-direction:column; align-items:center; flex:1; gap:4px">
+            <div style="width:100%; max-width:22px; height:70px; background:var(--soft); border-radius:6px; display:flex; align-items:flex-end; position:relative">
+              <div style="width:100%; height:${Math.max(4, h)}%; background:${color}; border-radius:6px; transition:height 0.5s ease;"></div>
+            </div>
+            <span style="font-size:10px; color:${isToday ? 'var(--acc)' : 'var(--mut)'}; font-weight:${isToday ? '700' : '500'}">${label}</span>
+          </div>
+        `;
+      });
+      return `<div style="display:flex; justify-content:space-between; gap:6px; margin-top:10px">${bars}</div>`;
     }
 
     function getInsight() {
@@ -889,7 +482,6 @@
       return `<div class="donut-container"><svg class="donut-svg" viewBox="0 0 100 100">${segments}</svg><div class="donut-legend">${legend}</div></div>`;
     }
 
-    // 7. KOMPONEN VISUAL & TEMPLATE HTML
     const emptySVG = `<svg viewBox="0 0 24 24"><path d="M4 4h16v16H4zM4 10h16M8 15h8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
     const progres = (x, t = 'goal') => {
       const q = need(x), r = rencana(x.target, x.saved, x.due);
@@ -945,7 +537,6 @@
     const amt = (id, ph, cls = '', v = '') => `<input id="${id}" class="${cls}" data-money type="text" inputmode="numeric" autocomplete="off" placeholder="${/^\d+$/.test(ph) ? ribu(ph) : ph}" value="${v === '' ? '' : ribu(v)}">`;
     const txRow = x => `<div class="row"><span>${esc(x.c)}<br><span class="mut">${esc(x.g === 'pindah' ? x.w + ' ke ' + x.to : x.w)}${x.note ? ' · ' + esc(x.note) : ''}</span></span><span><b>${x.g === 'masuk' ? '+' : x.g === 'pindah' ? '' : '-'}${rp(x.n)}</b> <button class="link bad" data-a="del" data-i="${x.id}" aria-label="Hapus ${esc(x.c)}">×</button></span></div>`;
 
-    // 8. FUNGSI MODAL POPUP
     function openModal(title, desc, defVal, cb) {
       $('modal-title').textContent = title;
       $('modal-desc').textContent = desc;
@@ -971,7 +562,6 @@
       closeModal();
     });
 
-    // 9. TEMPLATE HALAMAN (VIEWS)
     const V = {
       Mulai() {
         return card('Halo, aku bantu catat keuanganmu', `<p class="mut">Isi sekali saja. Semua bisa diubah nanti.</p><label for="on">Nama panggilan</label><input id="on" maxlength="24" autocomplete="off" placeholder="Nama kamu"><label for="os">Uang cash sekarang (Rp)</label>${amt('os', '0')}<label for="ol">Batas pengeluaran per bulan (boleh dikosongkan)</label>${amt('ol', 'Opsional')}<button class="pri wide save" data-a="mulai">Mulai</button>`) + card('Sudah punya cadangan?', pulih());
@@ -997,6 +587,9 @@
           </div>
         </section>
         ${getInsight()}
+        
+        ${card('', `<div class="head"><h2>Grafik Pengeluaran (7 Hari)</h2><button class="link" data-a="tab" data-t="Bulan">Laporan Bulan</button></div>${getHomeChart()}`)}
+
         <div class="act">
           ${[['keluar', 'Catat', 'Pengeluaran'], ['masuk', 'Lain masuk', 'Pemasukan'], ['pindah', 'Pindah', 'Transfer']].map(([k, i, l]) => `<button data-a="new" data-k="${k}"><span class="dotic ${k}">${icon(i)}</span>${l}</button>`).join('')}
         </div>
@@ -1041,7 +634,7 @@
         const key = i => month + '-' + String(i + 1).padStart(2, '0');
         const chart = `<svg class="chart" viewBox="0 0 ${len * 10} 100" preserveAspectRatio="none" role="img" aria-label="Masuk dan keluar per hari">${Array.from({ length: len }, (_, i) => { const u = (di[key(i)] || 0) / max * 98, v = (dk[key(i)] || 0) / max * 98; return `<rect class="in" x="${i * 10 + 1}" y="${100 - u}" width="4" height="${u}"/><rect class="out" x="${i * 10 + 5}" y="${100 - v}" width="4" height="${v}"/>`; }).join('')}</svg><div class="split"><span>Tgl 1</span><span><i class="dot in"></i>Masuk <i class="dot out"></i>Keluar</span><span>Tgl ${len}</span></div>`;
         const donut = donutChart(cats, k);
-        return card('', `<select id="month" aria-label="Pilih bulan" style="margin:0">${months.map(x => `<option value="${x}" ${x === month ? 'selected' : ''}>${bln(x)}</option>`).join('')}</select>`) +
+        return card('', `<div class="grid" style="grid-template-columns:1fr auto; align-items:center; gap:8px;"><select id="month" aria-label="Pilih bulan" style="margin:0;">${months.map(x => `<option value="${x}" ${x === month ? 'selected' : ''}>${bln(x)}</option>`).join('')}</select><button class="link" data-a="tab" data-t="Beranda">Kembali</button></div>`) +
         card('Rekap', row('Total pendapatan', rp(m)) + row('Total pengeluaran', rp(k)) + row('Bersih', rp(m - k), m < k ? 'bad' : '') + row('Rata-rata masuk per hari', rp(nin ? m / nin : 0)) + (best ? row('Pemasukan tertinggi', tgl(best[0]) + ', ' + rp(best[1])) : '')) +
         card('Grafik harian', chart) +
         card('Uang lari ke mana', donut || `<div class="empty-state">${emptySVG}<p>Belum ada pengeluaran.</p></div>`) +
@@ -1102,7 +695,6 @@
       }
     };
 
-    // 10. FUNGSI RENDER UTAMA
     function draw() {
       WAL = S.wal;
       bersihkan();
@@ -1117,7 +709,6 @@
       $('gear').className = 'link';
     }
 
-    // 11. FUNGSI PEMBANTU & VALIDASI
     const num = id => { const e = $(id), v = angka(id); if (!/\d/.test(e.value)) { say('Isi angkanya dulu.'); e.focus(); return null; } return v; };
     const pesan = () => {
       const s = saran(), perlu = S.pos.reduce((t, p) => t + need(p).kurang, 0) + S.tagihan.reduce((t, p) => t + need(p).kurang, 0);
@@ -1134,7 +725,6 @@
       o.textContent = 'Isi tanggal atau kesanggupan setor.';
     }
 
-    // 12. EVENT LISTENERS (INPUT & KLIK)
     document.addEventListener('input', e => {
       if (e.target.dataset.money !== undefined) {
         const d = e.target.value.replace(/\D/g, '').slice(0, 12);
@@ -1266,7 +856,6 @@
       draw();
     });
 
-    // 13. INISIALISASI APLIKASI
     function sah(d) {
       const tg = s => /^\d{4}-\d\d-\d\d$/.test(s), n = v => Number.isFinite(v), id = s => /^[\w-]+$/.test(s);
       return !!d && Array.isArray(d.wal) && d.wal.length > 0 && d.wal.every(w => typeof w === 'string' && w !== '__proto__' && n(d.awal?.[w])) && Array.isArray(d.tx) && d.tx.every(x => n(x.id) && n(x.n) && tg(x.d) && typeof x.c === 'string') && Array.isArray(d.pos) && d.pos.every(p => id(p.id) && typeof p.nama === 'string' && n(p.target) && p.target > 0 && n(p.saved) && n(p.ulang) && tg(p.due)) && Array.isArray(d.setor) && typeof d.arsip === 'object' && Object.entries(d.arsip).every(([k, v]) => /^\d{4}-\d\d$/.test(k) && n(v.masuk) && n(v.keluar)) && n(d.next);
@@ -1279,6 +868,9 @@
       S = kosong();
     }
     WAL = S.wal;
+    
+    day = today();
+    month = today().slice(0, 7);
 
     draw();
 
