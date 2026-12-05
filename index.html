@@ -2,13 +2,23 @@
 <html lang="id">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="claude:viewport-fit-sides" content="cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Rekap Keuangan</title>
+  <meta name="claude:viewport-fit-sides" content="cover">
+  
+  <!-- Google Fonts -->
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@700&display=swap">
+  
   <style>
-    /* --- DESIGN SYSTEM (PREMIUM FINTECH) --- */
+    /* =========================================
+       1. DESIGN SYSTEM (VARIABEL WARNA & TEMA)
+       ========================================= */
     :root {
+      color-scheme: light;
+      box-sizing: border-box;
+      padding-top: env(safe-area-inset-top, 0px);
+      
+      /* Light Theme */
       --bg: #f4f7f9;
       --card: #ffffff;
       --line: #e2e8f0;
@@ -21,10 +31,13 @@
       --good: #10b981;
       --bad: #ef4444;
       --warn: #f59e0b;
-      --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.05), 0 2px 4px -2px rgb(0 0 0 / 0.05);
+      
+      /* Shadows */
+      --shadow: 0 2px 4px -1px rgb(0 0 0 / 0.05), 0 1px 2px -1px rgb(0 0 0 / 0.05);
       --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
     }
 
+    /* Dark Theme (Otomatis via sistem) */
     @media (prefers-color-scheme: dark) {
       :root:not([data-theme="light"]) {
         --bg: #0f172a;
@@ -45,40 +58,26 @@
       }
     }
 
+    /* =========================================
+       2. BASE & TYPOGRAPHY
+       ========================================= */
     * {
       box-sizing: border-box;
-    }
-
-    html {
-      scroll-padding-top: env(safe-area-inset-top, 0px);
     }
 
     body {
       margin: 0;
       padding: 0;
-      padding-top: env(safe-area-inset-top, 0px);
-      padding-bottom: env(safe-area-inset-bottom, 0px);
-      font: 14px/1.6 "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
       background: var(--bg);
       color: var(--fg);
-      color-scheme: light;
+      font: 14px/1.5 'Plus Jakarta Sans', system-ui, sans-serif;
       -webkit-font-smoothing: antialiased;
-    }
-
-    img {
-      max-width: 100%;
-    }
-
-    [hidden]:not([hidden="until-found" i]) {
-      display: none !important;
     }
 
     main {
       max-width: 480px;
       margin: 0 auto;
-      padding-block: 24px 110px;
-      padding-left: max(16px, env(safe-area-inset-left, 0px));
-      padding-right: max(16px, env(safe-area-inset-right, 0px));
+      padding: 16px max(16px, env(safe-area-inset-right, 0px)) 90px max(16px, env(safe-area-inset-left, 0px));
     }
 
     header {
@@ -86,65 +85,123 @@
       justify-content: space-between;
       align-items: center;
       gap: 12px;
-      margin-bottom: 24px;
+      margin-bottom: 16px;
     }
 
     h1 {
-      font-size: 22px;
+      font-size: 20px;
       margin: 0;
       font-weight: 700;
       letter-spacing: -0.5px;
     }
 
     h2 {
-      font-size: 16px;
-      margin: 0 0 12px;
-      font-weight: 600;
+      font-size: 14px;
+      margin: 0 0 10px;
+      font-weight: 700;
     }
 
-    header span,
-    .mut,
-    .demo {
+    header span, .mut, .demo {
       color: var(--mut);
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 500;
     }
 
     .stack {
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 12px;
     }
 
-    b,
-    strong {
+    b, strong {
       font-variant-numeric: tabular-nums;
       font-weight: 700;
     }
 
-    .good {
-      color: var(--good);
+    .good { color: var(--good); }
+    .bad { color: var(--bad); }
+    .warn { color: var(--warn); }
+
+    /* =========================================
+       3. ANIMASI (FADE-IN & SPLASH SCREEN)
+       ========================================= */
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
-    .bad {
-      color: var(--bad);
+    .stack > * {
+      animation: slideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      opacity: 0;
     }
 
-    .warn {
-      color: var(--warn);
+    .stack > *:nth-child(1) { animation-delay: 0.02s; }
+    .stack > *:nth-child(2) { animation-delay: 0.04s; }
+    .stack > *:nth-child(3) { animation-delay: 0.06s; }
+    .stack > *:nth-child(4) { animation-delay: 0.08s; }
+
+    .intro {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      pointer-events: none;
+      background: #070B1F;
+      color: #F2F4FF;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      clip-path: circle(150% at 50% 50%);
+      animation: open .7s 1.7s cubic-bezier(.7, 0, .2, 1) forwards;
     }
 
-    /* --- COMPONENTS --- */
-    button,
-    input,
-    select,
-    textarea {
+    @keyframes open {
+      to { clip-path: circle(0% at 50% 50%); visibility: hidden; }
+    }
+
+    .brand {
+      font: 700 34px/1.1 'Space Grotesk', sans-serif;
+      letter-spacing: -.02em;
+    }
+
+    .init { color: #BAC1E3; }
+
+    .piece {
+      animation: snap .7s cubic-bezier(.3, 1.6, .5, 1) both;
+    }
+
+    @keyframes snap {
+      from { opacity: 0; translate: var(--dx) var(--dy); rotate: 90deg; }
+    }
+
+    .load {
+      width: 180px;
+      height: 6px;
+      border-radius: 3px;
+      background: #FF7A45;
+      transform-origin: left;
+      animation: fill 1.5s ease-in-out both;
+    }
+
+    @keyframes fill {
+      from { transform: scaleX(0); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .intro { display: none; }
+    }
+
+    /* =========================================
+       4. KOMPONEN UI (TOMBOL, INPUT, KARTU)
+       ========================================= */
+    button, input, select, textarea {
       font: inherit;
       color: inherit;
       background: var(--card);
       border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 12px 14px;
+      border-radius: 10px;
+      padding: 10px 12px;
       min-width: 0;
       transition: all 0.2s ease;
     }
@@ -155,69 +212,53 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-    }
-
-    button:disabled {
-      opacity: 0.5;
-      cursor: not-allowed;
+      gap: 6px;
     }
 
     button.pri {
       background: var(--acc);
       color: var(--on);
       border-color: var(--acc);
-      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+      box-shadow: 0 2px 8px rgba(37, 99, 235, 0.25);
     }
 
-    button.pri:active {
-      transform: scale(0.97);
-      box-shadow: 0 2px 6px rgba(37, 99, 235, 0.2);
-    }
+    button.pri:active { transform: scale(0.97); }
 
     button.link {
       border: 0;
       background: none;
       color: var(--acc);
-      padding: 4px 6px;
+      padding: 2px 4px;
       box-shadow: none;
     }
 
-    button.link.bad {
-      color: var(--bad);
-    }
+    button.link.bad { color: var(--bad); }
 
     .wide {
       width: 100%;
-      margin-top: 12px;
+      margin-top: 8px;
     }
 
-    input,
-    select {
+    input, select {
       width: 100%;
-      margin-bottom: 16px;
+      margin-bottom: 12px;
       background: var(--bg);
       border: 1px solid transparent;
+      font-size: 14px;
     }
 
-    input:focus,
-    select:focus {
+    input:focus, select:focus {
       outline: none;
       border-color: var(--acc);
       background: var(--card);
       box-shadow: 0 0 0 3px var(--soft);
     }
 
-    textarea {
-      resize: vertical;
-    }
-
-    /* Cards */
     .card {
       background: var(--card);
       border: 1px solid var(--line);
-      border-radius: 20px;
-      padding: 20px;
+      border-radius: 16px;
+      padding: 16px;
       box-shadow: var(--shadow);
     }
 
@@ -226,119 +267,151 @@
       justify-content: space-between;
       align-items: center;
       gap: 8px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
-    .head h2 {
-      margin: 0;
-    }
+    .head h2 { margin: 0; }
 
     .row {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 12px;
-      padding: 12px 0;
+      padding: 10px 0;
       border-bottom: 1px solid var(--line);
       font-variant-numeric: tabular-nums;
+      font-size: 13px;
     }
 
-    .row:last-child {
-      border: 0;
-      padding-bottom: 0;
-    }
-
-    .row:first-child {
-      padding-top: 0;
-    }
-
-    .row > * {
-      min-width: 0;
-      overflow-wrap: anywhere;
-    }
+    .row:last-child { border: 0; padding-bottom: 0; }
+    .row:first-child { padding-top: 0; }
+    .row > * { min-width: 0; overflow-wrap: anywhere; }
 
     label {
       display: block;
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 600;
       color: var(--mut);
-      margin-bottom: 6px;
+      margin-bottom: 4px;
       text-transform: uppercase;
       letter-spacing: 0.5px;
     }
 
-    /* Hero Card */
+    /* =========================================
+       5. HERO CARD & GRAFIK (SPARKLINE)
+       ========================================= */
     .hero {
       background: var(--hero);
       color: #fff;
-      border-radius: 24px;
-      padding: 24px;
+      border-radius: 20px;
+      padding: 20px;
       box-shadow: var(--shadow-lg);
       position: relative;
       overflow: hidden;
     }
 
     .hero::after {
-      content: "";
+      content: '';
       position: absolute;
       top: -50%;
       right: -20%;
-      width: 200px;
-      height: 200px;
+      width: 150px;
+      height: 150px;
       background: rgba(255, 255, 255, 0.1);
       border-radius: 50%;
-      filter: blur(40px);
-      pointer-events: none;
+      filter: blur(30px);
     }
 
     .hero > span {
-      font-size: 14px;
+      font-size: 13px;
       opacity: 0.9;
       font-weight: 500;
       display: block;
-      margin-bottom: 4px;
+      margin-bottom: 2px;
+      position: relative;
+      z-index: 2;
     }
 
     .hero > strong {
       display: block;
-      font-size: 38px;
+      font-size: 34px;
       font-weight: 700;
       letter-spacing: -1px;
       line-height: 1.1;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
+      position: relative;
+      z-index: 2;
     }
 
     .hero .trio {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 16px;
-      margin-top: 24px;
+      gap: 12px;
+      margin-top: 16px;
       border-top: 1px solid rgba(255, 255, 255, 0.2);
-      padding-top: 16px;
+      padding-top: 12px;
+      position: relative;
+      z-index: 2;
     }
 
-    .trio div {
+    .trio div { display: flex; flex-direction: column; }
+    .trio span { font-size: 11px; opacity: 0.8; }
+    .trio b { font-size: 14px; margin-top: 2px; }
+
+    .sparkline {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 50px;
+      opacity: 0.25;
+      z-index: 1;
+    }
+
+    /* =========================================
+       6. KOMPONEN TAMBAHAN
+       ========================================= */
+    .insight-box {
       display: flex;
-      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 2px;
     }
 
-    .trio span {
-      font-size: 12px;
-      opacity: 0.8;
-    }
-
-    .trio b {
-      font-size: 15px;
-      margin-top: 2px;
-    }
-
-    /* Progress Bars */
-    .bar {
-      height: 8px;
+    .insight-box .ic-wrap {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      flex: none;
       background: var(--soft);
-      border-radius: 4px;
+      color: var(--acc);
+    }
+
+    .insight-box .ic-wrap.good { background: color-mix(in srgb, var(--good) 15%, var(--card)); color: var(--good); }
+    .insight-box .ic-wrap.bad { background: color-mix(in srgb, var(--bad) 15%, var(--card)); color: var(--bad); }
+    .insight-box .ic-wrap.warn { background: color-mix(in srgb, var(--warn) 15%, var(--card)); color: var(--warn); }
+
+    .insight-box p {
+      margin: 0;
+      font-size: 12px;
+      line-height: 1.4;
+      color: var(--fg);
+      font-weight: 500;
+    }
+
+    .bar {
+      height: 6px;
+      background: var(--soft);
+      border-radius: 3px;
       overflow: hidden;
-      margin: 12px 0;
+      margin: 8px 0;
     }
 
     .bar i {
@@ -346,102 +419,64 @@
       height: 100%;
       max-width: 100%;
       background: var(--acc);
-      border-radius: 4px;
-      transition: width 0.5s ease;
+      border-radius: 3px;
+      transition: width 0.8s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
-    .bar.over i {
-      background: var(--bad);
-    }
+    .hero .bar { background: rgba(255, 255, 255, 0.2); }
+    .hero .bar i { background: #60a5fa; }
 
-    .hero .bar {
-      background: rgba(255, 255, 255, 0.2);
-    }
-
-    .hero .bar i {
-      background: #60a5fa;
-    }
-
-    /* Action Buttons (Beranda) */
     .act {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
+      gap: 8px;
     }
 
     .act button {
       flex-direction: column;
-      gap: 8px;
-      font-size: 12px;
-      padding: 16px 8px;
-      border-radius: 16px;
+      gap: 4px;
+      font-size: 11px;
+      padding: 12px 4px;
+      border-radius: 14px;
       background: var(--card);
       box-shadow: var(--shadow);
       border: 1px solid var(--line);
     }
 
-    .act button:active {
-      background: var(--soft);
-    }
+    .act button:active { background: var(--soft); }
 
     .dotic {
       display: grid;
       place-items: center;
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
       background: var(--soft);
       color: var(--acc);
+      margin-bottom: 4px;
     }
 
-    .dotic.keluar {
-      color: var(--bad);
-      background: color-mix(in srgb, var(--bad) 10%, var(--card));
-    }
+    .dotic.keluar { color: var(--bad); background: color-mix(in srgb, var(--bad) 10%, var(--card)); }
+    .dotic.masuk { color: var(--good); background: color-mix(in srgb, var(--good) 10%, var(--card)); }
 
-    .dotic.masuk {
-      color: var(--good);
-      background: color-mix(in srgb, var(--good) 10%, var(--card));
-    }
-
-    /* Alerts & Notifications */
     .alert {
-      border-radius: 16px;
-      padding: 16px;
+      border-radius: 12px;
+      padding: 12px;
       display: flex;
-      gap: 12px;
+      gap: 10px;
       align-items: flex-start;
-      font-size: 13px;
-      margin-bottom: 8px;
-    }
-
-    .alert svg {
-      width: 20px;
-      height: 20px;
-      flex: none;
-      margin-top: 2px;
-    }
-
-    .alert.bad {
-      color: var(--bad);
-      background: color-mix(in srgb, var(--bad) 10%, var(--card));
-      border: 1px solid color-mix(in srgb, var(--bad) 20%, var(--card));
-    }
-
-    .alert.warn {
-      color: var(--warn);
-      background: color-mix(in srgb, var(--warn) 10%, var(--card));
-      border: 1px solid color-mix(in srgb, var(--warn) 20%, var(--card));
-    }
-
-    .alert strong {
-      display: block;
-      font-size: 14px;
+      font-size: 12px;
       margin-bottom: 2px;
-      color: var(--fg);
     }
 
-    /* Navbar */
+    .alert svg { width: 18px; height: 18px; flex: none; margin-top: 1px; }
+    .alert.bad { color: var(--bad); background: color-mix(in srgb, var(--bad) 10%, var(--card)); border: 1px solid color-mix(in srgb, var(--bad) 20%, var(--card)); }
+    .alert.warn { color: var(--warn); background: color-mix(in srgb, var(--warn) 10%, var(--card)); border: 1px solid color-mix(in srgb, var(--warn) 20%, var(--card)); }
+    .alert strong { display: block; font-size: 13px; margin-bottom: 1px; color: var(--fg); }
+
+    /* =========================================
+       7. NAVBAR (BOTTOM NAVIGATION)
+       ========================================= */
     nav {
       position: fixed;
       left: 0;
@@ -451,9 +486,9 @@
       grid-template-columns: repeat(5, 1fr);
       background: var(--card);
       border-top: 1px solid var(--line);
-      padding: 8px 4px calc(8px + env(safe-area-inset-bottom, 0px));
+      padding: 6px 4px;
       z-index: 30;
-      box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.05);
+      box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.05);
       align-items: end;
     }
 
@@ -461,123 +496,49 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 4px;
+      gap: 2px;
       border: 0;
       background: none;
       color: var(--mut);
       padding: 4px 0;
-      font-size: 11px;
+      font-size: 10px;
       box-shadow: none;
       border-radius: 0;
     }
 
-    nav button.sel {
-      color: var(--acc);
-    }
+    nav button.sel { color: var(--acc); }
 
-    nav .fab {
-      position: relative;
-    }
-
+    nav .fab { position: relative; }
     nav .fab .ic {
       position: absolute;
-      top: -28px;
-      width: 52px;
-      height: 52px;
+      top: -24px;
+      width: 48px;
+      height: 48px;
       padding: 0;
       border-radius: 50%;
       background: var(--acc);
       color: var(--on);
       display: grid;
       place-items: center;
-      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.4);
-      border: 4px solid var(--card);
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.4);
+      border: 3px solid var(--card);
+      transition: transform 0.2s;
     }
 
-    nav .fab .ic svg {
-      width: 26px;
-      height: 26px;
-    }
+    nav .fab:active .ic { transform: scale(0.9); }
+    nav .fab .ic svg { width: 24px; height: 24px; }
+    nav .fab span { margin-top: 24px; font-weight: 700; }
 
-    nav .fab span {
-      margin-top: 26px;
-      font-weight: 700;
-    }
-
-    /* Splash Screen Animation */
-    .intro {
-      position: fixed;
-      inset: 0;
-      z-index: 100;
-      pointer-events: none;
-      background: #070b1f;
-      color: #f2f4ff;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 18px;
-      clip-path: circle(150% at 50% 50%);
-      animation: open 0.7s 1.7s cubic-bezier(0.7, 0, 0.2, 1) forwards;
-    }
-
-    @keyframes open {
-      to {
-        clip-path: circle(0% at 50% 50%);
-        visibility: hidden;
-      }
-    }
-
-    .brand {
-      font: 700 34px/1.1 "Space Grotesk", sans-serif;
-      letter-spacing: -0.02em;
-    }
-
-    .init {
-      color: #bac1e3;
-    }
-
-    .piece {
-      animation: snap 0.7s cubic-bezier(0.3, 1.6, 0.5, 1) both;
-    }
-
-    @keyframes snap {
-      from {
-        opacity: 0;
-        translate: var(--dx) var(--dy);
-        rotate: 90deg;
-      }
-    }
-
-    .load {
-      width: 180px;
-      height: 6px;
-      border-radius: 3px;
-      background: #ff7a45;
-      transform-origin: left;
-      animation: fill 1.5s ease-in-out both;
-    }
-
-    @keyframes fill {
-      from {
-        transform: scaleX(0);
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .intro {
-        display: none;
-      }
-    }
-
-    /* Forms & Inputs */
+    /* =========================================
+       8. FORM, TABEL, & UTILITAS LAINNYA
+       ========================================= */
     .money {
       display: flex;
       align-items: center;
       gap: 12px;
       border-bottom: 2px solid var(--line);
-      margin-bottom: 20px;
-      font-size: 24px;
+      margin-bottom: 16px;
+      font-size: 20px;
       font-weight: 600;
       color: var(--mut);
     }
@@ -586,33 +547,31 @@
       border: 0;
       background: none;
       color: var(--fg);
-      font-size: 40px;
+      font-size: 36px;
       font-weight: 700;
       margin: 0;
-      padding: 8px 0;
+      padding: 6px 0;
       box-shadow: none;
     }
 
-    .money input:focus {
-      background: none;
-    }
+    .money input:focus { background: none; }
 
     .seg {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 4px;
       background: var(--bg);
-      border-radius: 12px;
+      border-radius: 10px;
       padding: 4px;
-      margin-bottom: 16px;
+      margin-bottom: 12px;
     }
 
     .seg button {
       border: 0;
       background: none;
       color: var(--mut);
-      padding: 10px 4px;
-      font-size: 13px;
+      padding: 8px 4px;
+      font-size: 12px;
       border-radius: 8px;
       box-shadow: none;
     }
@@ -623,225 +582,86 @@
       box-shadow: var(--shadow);
     }
 
-    /* Misc */
-    .pill {
-      background: var(--soft);
-      color: var(--acc);
-      border-radius: 20px;
-      padding: 4px 12px;
-      font-size: 11px;
-      font-weight: 700;
-      white-space: nowrap;
-    }
-
-    .pill.ok {
-      color: var(--good);
-      background: color-mix(in srgb, var(--good) 10%, var(--card));
-    }
-
-    .pill.bad {
-      color: var(--bad);
-      background: color-mix(in srgb, var(--bad) 10%, var(--card));
-    }
-
-    .stats {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      background: var(--bg);
-      border-radius: 16px;
-      padding: 12px;
-      margin: 16px 0;
-    }
-
-    .stats div {
+    .empty-state {
       display: flex;
       flex-direction: column;
-    }
-
-    .stats span {
-      font-size: 11px;
-      color: var(--mut);
-      font-weight: 600;
-    }
-
-    .stats b {
-      font-size: 13px;
-      margin-top: 2px;
-    }
-
-    .amount strong {
-      font-size: 28px;
-      letter-spacing: -0.5px;
-    }
-
-    .prev {
-      background: var(--soft);
-      border-radius: 12px;
-      padding: 12px;
-      margin: 0;
-      font-weight: 600;
-      font-size: 13px;
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-    }
-
-    .two {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-
-    .chart {
-      display: block;
-      width: 100%;
-      height: 120px;
-      margin-bottom: 10px;
-    }
-
-    .chart .in,
-    .dot.in {
-      fill: var(--good);
-      background: var(--good);
-    }
-
-    .chart .out,
-    .dot.out {
-      fill: var(--bad);
-      background: var(--bad);
-    }
-
-    .split {
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 6px;
-      font-size: 12px;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 10px;
+      text-align: center;
       color: var(--mut);
     }
 
-    .dot {
-      display: inline-block;
-      width: 8px;
-      height: 8px;
-      border-radius: 2px;
-      margin: 0 4px 0 8px;
+    .empty-state svg {
+      width: 60px;
+      height: 60px;
+      margin-bottom: 8px;
+      opacity: 0.4;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.5;
     }
 
-    details summary {
-      cursor: pointer;
-      color: var(--acc);
-      font-weight: 600;
-      margin-top: 12px;
-      font-size: 14px;
-    }
+    .empty-state p { margin: 0; font-size: 12px; font-weight: 500; }
 
-    details[open] summary {
-      margin-bottom: 16px;
-      border-bottom: 1px solid var(--line);
-      padding-bottom: 12px;
-    }
+    /* Donut Chart */
+    .donut-container { display: flex; align-items: center; gap: 16px; margin-bottom: 8px; }
+    .donut-svg { width: 100px; height: 100px; flex: none; transform: rotate(-90deg); }
+    .donut-svg circle { fill: none; stroke-width: 14; }
+    .donut-legend { display: flex; flex-direction: column; gap: 6px; flex: 1; }
+    .legend-item { display: flex; align-items: center; justify-content: space-between; font-size: 11px; font-weight: 500; }
+    .legend-label { display: flex; align-items: center; gap: 6px; }
+    .legend-dot { width: 8px; height: 8px; border-radius: 2px; flex: none; }
 
+    /* Misc */
+    .pill { background: var(--soft); color: var(--acc); border-radius: 20px; padding: 2px 8px; font-size: 10px; font-weight: 700; white-space: nowrap; }
+    .pill.ok { color: var(--good); background: color-mix(in srgb, var(--good) 10%, var(--card)); }
+    .pill.bad { color: var(--bad); background: color-mix(in srgb, var(--bad) 10%, var(--card)); }
+    
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; background: var(--bg); border-radius: 12px; padding: 10px; margin: 12px 0; }
+    .stats div { display: flex; flex-direction: column; }
+    .stats span { font-size: 10px; color: var(--mut); font-weight: 600; }
+    .stats b { font-size: 12px; margin-top: 2px; }
+    
+    .amount strong { font-size: 24px; letter-spacing: -0.5px; }
+    
+    details summary { cursor: pointer; color: var(--acc); font-weight: 600; margin-top: 10px; font-size: 13px; }
+    details[open] summary { margin-bottom: 12px; border-bottom: 1px solid var(--line); padding-bottom: 10px; }
+    
     #msg {
       position: fixed;
       left: 16px;
       right: 16px;
-      bottom: calc(90px + env(safe-area-inset-bottom, 0px));
+      bottom: calc(85px);
       max-width: 440px;
       margin: 0 auto;
       z-index: 40;
       background: var(--fg);
       color: var(--bg);
-      border-radius: 14px;
-      padding: 14px 18px;
+      border-radius: 12px;
+      padding: 12px 16px;
       min-height: 0;
       box-shadow: var(--shadow-lg);
       font-weight: 500;
-      font-size: 14px;
-    }
-
-    #msg:empty {
-      display: none;
-    }
-
-    .demo {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      background: var(--soft);
-      border-radius: 12px;
-      padding: 8px 12px;
-      color: var(--fg);
       font-size: 13px;
-      margin-bottom: 16px;
-      border: 1px solid color-mix(in srgb, var(--acc) 20%, var(--card));
     }
+    #msg:empty { display: none; }
 
-    .logo-icon {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 32px;
-      height: 32px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, var(--acc), #60a5fa);
-      color: #fff;
-      flex: none;
-      margin-right: 12px;
-      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
-    }
+    .demo { display: flex; justify-content: space-between; align-items: center; gap: 8px; background: var(--soft); border-radius: 10px; padding: 6px 10px; color: var(--fg); font-size: 12px; margin-bottom: 10px; border: 1px solid color-mix(in srgb, var(--acc) 20%, var(--card)); }
+    
+    .logo-icon { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 8px; background: linear-gradient(135deg, var(--acc), #60a5fa); color: #fff; flex: none; margin-right: 10px; box-shadow: 0 2px 8px rgba(37, 99, 235, 0.3); }
+    .logo-icon svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .h-title { display: flex; align-items: center; }
+    
+    .tx { justify-content: flex-start; }
+    .tname { flex: 1; display: flex; flex-direction: column; font-weight: 600; font-size: 13px; }
+    .tname small { color: var(--mut); font-weight: 500; font-size: 10px; margin-top: 1px; }
+    
+    .ic { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 
-    .logo-icon svg {
-      width: 18px;
-      height: 18px;
-      fill: none;
-      stroke: currentColor;
-      stroke-width: 2;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-    }
-
-    .h-title {
-      display: flex;
-      align-items: center;
-    }
-
-    .tx {
-      justify-content: flex-start;
-    }
-
-    .tname {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      font-weight: 600;
-      font-size: 14px;
-    }
-
-    .tname small {
-      color: var(--mut);
-      font-weight: 500;
-      font-size: 11px;
-      margin-top: 2px;
-    }
-
-    .ic {
-      width: 22px;
-      height: 22px;
-      fill: none;
-      stroke: currentColor;
-      stroke-width: 1.7;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-    }
-
-    /* --- CUSTOM MODAL (POP-UP PREMIUM) --- */
+    /* =========================================
+       9. CUSTOM MODAL (POP-UP)
+       ========================================= */
     .modal-overlay {
       position: fixed;
       inset: 0;
@@ -856,380 +676,237 @@
       pointer-events: none;
       transition: opacity 0.3s ease;
     }
-
-    .modal-overlay.show {
-      opacity: 1;
-      pointer-events: auto;
-    }
-
+    .modal-overlay.show { opacity: 1; pointer-events: auto; }
+    
     .modal-content {
       background: var(--card);
-      border-radius: 24px;
-      padding: 24px;
+      border-radius: 20px;
+      padding: 20px;
       width: 100%;
-      max-width: 380px;
+      max-width: 340px;
       box-shadow: var(--shadow-lg);
       transform: translateY(20px);
       transition: transform 0.3s ease;
     }
-
-    .modal-overlay.show .modal-content {
-      transform: translateY(0);
-    }
-
-    .modal-content h3 {
-      margin: 0 0 8px;
-      font-size: 18px;
-      font-weight: 700;
-    }
-
-    .modal-desc {
-      color: var(--mut);
-      font-size: 13px;
-      margin-bottom: 20px;
-      display: block;
-    }
-
+    .modal-overlay.show .modal-content { transform: translateY(0); }
+    .modal-content h3 { margin: 0 0 6px; font-size: 16px; font-weight: 700; }
+    .modal-desc { color: var(--mut); font-size: 12px; margin-bottom: 16px; display: block; }
     .modal-input {
-      width: 100%;
-      font-size: 28px;
-      font-weight: 700;
-      padding: 12px 0;
-      border: 0;
-      border-bottom: 2px solid var(--line);
-      background: transparent;
-      border-radius: 0;
-      margin-bottom: 24px;
-      color: var(--fg);
+      width: 100%; font-size: 24px; font-weight: 700;
+      padding: 10px 0; border: 0; border-bottom: 2px solid var(--line);
+      background: transparent; border-radius: 0; margin-bottom: 20px; color: var(--fg);
     }
-
-    .modal-input:focus {
-      outline: none;
-      border-color: var(--acc);
-      background: transparent;
-      box-shadow: none;
-    }
-
-    .modal-actions {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-    }
+    .modal-input:focus { outline: none; border-color: var(--acc); background: transparent; box-shadow: none; }
+    .modal-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
   </style>
 </head>
 <body>
-  <!-- Splash Screen (Animasi Awal) -->
+
+  <!-- SPLASH SCREEN (ANIMASI AWAL) -->
   <div class="intro" id="intro" aria-hidden="true">
     <svg width="120" height="120" viewBox="0 0 48 48" overflow="visible">
-      <rect class="piece" style="--dx:-60px;--dy:-60px" x="2" y="2" width="20" height="20" rx="3" fill="#4C66FF" />
-      <path class="piece" style="--dx:60px;--dy:-60px;animation-delay:.15s" d="M26 2H36A10 10 0 0 1 36 22H26Z" fill="#4C66FF" />
-      <rect class="piece" style="--dx:-60px;--dy:60px;animation-delay:.3s" x="2" y="26" width="20" height="20" rx="3" fill="#F2F4FF" />
-      <path class="piece" style="--dx:60px;--dy:60px;animation-delay:.45s" d="M26 26H36L46 46H26Z" fill="#FF7A45" />
+      <rect class="piece" style="--dx:-60px;--dy:-60px" x="2" y="2" width="20" height="20" rx="3" fill="#4C66FF"/>
+      <path class="piece" style="--dx:60px;--dy:-60px;animation-delay:.15s" d="M26 2H36A10 10 0 0 1 36 22H26Z" fill="#4C66FF"/>
+      <rect class="piece" style="--dx:-60px;--dy:60px;animation-delay:.3s" x="2" y="26" width="20" height="20" rx="3" fill="#F2F4FF"/>
+      <path class="piece" style="--dx:60px;--dy:60px;animation-delay:.45s" d="M26 26H36L46 46H26Z" fill="#FF7A45"/>
     </svg>
     <div class="brand">rakitara</div>
     <div class="init">initializing...</div>
     <div class="load"></div>
   </div>
 
+  <!-- HEADER & KONTEN UTAMA -->
   <main>
     <header>
       <div class="h-title">
         <span class="logo-icon">
-          <svg viewBox="0 0 24 24">
-            <path d="M4 6h16v12H4zM16 12h2" />
-            <circle cx="16" cy="12" r="2" />
-          </svg>
+          <svg viewBox="0 0 24 24"><path d="M4 6h16v12H4zM16 12h2"/><circle cx="16" cy="12" r="2"/></svg>
         </span>
         <div>
           <h1 id="title">Rekap Uang</h1>
           <span id="date"></span>
         </div>
       </div>
-      <button id="gear" class="link" data-a="tab" data-t="Atur" aria-label="Pengaturan"></button>
+      <button id="gear" data-a="tab" data-t="Atur" aria-label="Pengaturan"></button>
     </header>
     <div id="view" class="stack"></div>
   </main>
-
+  
   <div id="msg" role="status"></div>
 
-  <!-- Custom Modal HTML -->
-  <div id="modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+  <!-- CUSTOM MODAL HTML -->
+  <div id="modal" class="modal-overlay">
     <div class="modal-content">
       <h3 id="modal-title">Judul</h3>
       <span id="modal-desc" class="modal-desc">Deskripsi</span>
       <input id="modal-input" class="modal-input" type="text" inputmode="numeric" placeholder="Rp0">
       <div class="modal-actions">
-        <button type="button" id="modal-cancel">Batal</button>
+        <button type="button" onclick="closeModal()">Batal</button>
         <button type="button" class="pri" id="modal-submit">Simpan</button>
       </div>
     </div>
   </div>
 
+  <!-- NAVBAR BAWAH -->
   <nav id="nav"></nav>
 
+  <!-- =========================================
+       JAVASCRIPT LOGIC
+       ========================================= -->
   <script>
-    const KEY = "rekap-v4";
-
-    const iso = (d) =>
-      d.getFullYear() +
-      "-" +
-      String(d.getMonth() + 1).padStart(2, "0") +
-      "-" +
-      String(d.getDate()).padStart(2, "0");
-
-    const dt = (s) => {
-      const [y, m, d] = s.split("-").map(Number);
-      return new Date(y, m - 1, d || 1);
-    };
-
-    const addDays = (s, n) => {
-      const d = dt(s);
-      d.setDate(d.getDate() + n);
-      return iso(d);
-    };
-
-    const addMonths = (s, n) => {
-      const d = dt(s);
-      const day = d.getDate();
-      d.setDate(1);
-      d.setMonth(d.getMonth() + n);
-      d.setDate(Math.min(day, new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate()));
-      return iso(d);
-    };
-
-    const today = () => iso(new Date());
-    const rp = (n) => (n < 0 ? "-" : "") + "Rp" + Math.abs(Math.round(n)).toLocaleString("id-ID");
-    const tgl = (s) => dt(s).toLocaleDateString("id-ID", { weekday: "short", day: "numeric", month: "short" });
-    const bln = (s) => dt(s + "-01").toLocaleDateString("id-ID", { month: "long", year: "numeric" });
-    const tglth = (s) => dt(s).toLocaleDateString("id-ID", { day: "numeric", month: "short", year: "numeric" });
-    const esc = (s) =>
-      String(s).replace(/[&<>"]/g, (c) => ({
-        "&": "&amp;",
-        "<": "&lt;",
-        ">": "&gt;",
-        '"': "&quot;"
-      }[c]));
-
-    const sum = (a) => a.reduce((t, x) => t + x.n, 0);
-
-    const kosong = () => ({
-      siap: false,
-      demo: false,
-      next: 1,
-      tx: [],
-      arsip: {},
-      wal: ["Cash"],
-      awal: { Cash: 0 },
-      nama: "",
-      setor: [],
-      limit: 0,
-      cfg: { hari: 7 },
-      pos: [],
-      tagihan: [],
-      daruratPct: 10,
-      darurat: 0,
-      daruratTarget: 0
-    });
-
-    function sah(d) {
-      const tg = (s) => /^\d{4}-\d\d-\d\d$/.test(s);
-      const n = (v) => Number.isFinite(v);
-      const id = (s) => /^[\w-]+$/.test(s);
-
-      return (
-        !!d &&
-        Array.isArray(d.wal) &&
-        d.wal.length > 0 &&
-        d.wal.every((w) => typeof w === "string" && w !== "__proto__" && n(d.awal?.[w])) &&
-        Array.isArray(d.tx) &&
-        d.tx.every((x) => n(x.id) && n(x.n) && tg(x.d) && typeof x.c === "string") &&
-        Array.isArray(d.pos) &&
-        d.pos.every((p) => id(p.id) && typeof p.nama === "string" && n(p.target) && p.target > 0 && n(p.saved) && n(p.ulang) && tg(p.due)) &&
-        Array.isArray(d.setor) &&
-        typeof d.arsip === "object" &&
-        Object.entries(d.arsip).every(([k, v]) => /^\d{4}-\d\d$/.test(k) && n(v.masuk) && n(v.keluar)) &&
-        n(d.next)
-      );
-    }
-
+    // 1. KONFIGURASI & STATE GLOBAL
+    const KEY = 'rekap-v5';
+    let WAL = ['Cash'];
     let S;
-    try {
-      S = JSON.parse(localStorage.getItem(KEY));
-    } catch (e) {}
+    let tab = 'Beranda';
+    let kind = 'keluar';
+    let day = today();
+    let month = today().slice(0, 7);
+    let sure = false;
+    let modalCallback = null;
 
-    if (S) {
-      S.siap ??= true;
-      S.demo ??= true;
-      S.nama ??= "";
-      S.limit ??= 0;
-      S.tagihan ??= [];
-      S.daruratPct ??= 10;
-      S.darurat ??= 0;
-      S.daruratTarget ??= 0;
-    } else {
-      S = kosong();
-    }
-
-    let WAL = S.wal;
-
-    const save = () => {
-      try {
-        localStorage.setItem(KEY, JSON.stringify(S));
-      } catch (e) {}
-    };
-
-    const effect = (x, w) =>
-      x.g === "pindah"
-        ? (x.w === w ? -x.n : 0) + (x.to === w ? x.n : 0)
-        : x.w !== w
-          ? 0
-          : x.g === "masuk"
-            ? x.n
-            : -x.n;
-
-    const saldo = (w) => S.awal[w] + S.tx.reduce((t, x) => t + effect(x, w), 0);
+    // 2. FUNGSI UTILITAS (TANGGAL & FORMAT)
+    const $ = id => document.getElementById(id);
+    const iso = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    const dt = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d || 1); };
+    const addDays = (s, n) => { const d = dt(s); d.setDate(d.getDate() + n); return iso(d); };
+    const addMonths = (s, n) => { const d = dt(s), day = d.getDate(); d.setDate(1); d.setMonth(d.getMonth() + n); d.setDate(Math.min(day, new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate())); return iso(d); };
+    const today = () => iso(new Date());
+    const rp = n => (n < 0 ? '-' : '') + 'Rp' + Math.abs(Math.round(n)).toLocaleString('id-ID');
+    const tgl = s => dt(s).toLocaleDateString('id-ID', { weekday: 'short', day: 'numeric', month: 'short' });
+    const tglth = s => dt(s).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' });
+    const bln = s => dt(s + '-01').toLocaleDateString('id-ID', { month: 'long', year: 'numeric' });
+    const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    const sum = a => a.reduce((t, x) => t + x.n, 0);
+    const ribu = v => Number(v).toLocaleString('id-ID');
+    const angka = id => Number($(id).value.replace(/\D/g, ''));
+    const say = m => { const e = $('msg'); clearTimeout(say.t); e.textContent = m; if (m) say.t = setTimeout(() => e.textContent = '', 4000); };
+    
+    // 3. LOGIKA APLIKASI (SALDO & TRANSAKSI)
+    const kosong = () => ({ siap: false, demo: false, next: 1, tx: [], arsip: {}, wal: ['Cash'], awal: { Cash: 0 }, nama: '', setor: [], limit: 0, cfg: { hari: 7 }, pos: [], tagihan: [], daruratPct: 10, darurat: 0, daruratTarget: 0 });
+    const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+    const effect = (x, w) => x.g === 'pindah' ? (x.w === w ? -x.n : 0) + (x.to === w ? x.n : 0) : x.w !== w ? 0 : x.g === 'masuk' ? x.n : -x.n;
+    const saldo = w => S.awal[w] + S.tx.reduce((t, x) => t + effect(x, w), 0);
     const total = () => WAL.reduce((t, w) => t + saldo(w), 0);
     const totalTagihan = () => S.tagihan.reduce((t, p) => t + p.saved, 0);
     const locked = () => S.pos.reduce((t, p) => t + p.saved, 0);
     const danaBersih = () => total() - locked() - totalTagihan() - S.darurat;
-    const isOut = (x) => x.g !== "masuk" && x.g !== "pindah";
-
+    const isOut = x => x.g !== 'masuk' && x.g !== 'pindah';
+    const push = x => S.tx.push({ id: S.next++, ...x });
+    const stash = (p, n) => { p.saved += n; S.setor.push({ p: p.id, d: today(), n }); };
+    
+    // 4. PEMBERSIHAN DATA LAMA (ARSIP)
     function bersihkan() {
-      const batas = addMonths(today().slice(0, 7) + "-01", -2);
-      S.tx
-        .filter((x) => x.d < batas)
-        .forEach((x) => {
-          WAL.forEach((w) => {
-            S.awal[w] += effect(x, w);
-          });
-          if (x.g !== "pindah") {
-            const a = (S.arsip[x.d.slice(0, 7)] ??= { masuk: 0, keluar: 0 });
-            a[x.g === "masuk" ? "masuk" : "keluar"] += x.n;
-          }
-        });
-      S.tx = S.tx.filter((x) => x.d >= batas);
-      S.setor = S.setor.filter((x) => x.d === today());
+      const batas = addMonths(today().slice(0, 7) + '-01', -2);
+      S.tx.filter(x => x.d < batas).forEach(x => {
+        WAL.forEach(w => S.awal[w] += effect(x, w));
+        if (x.g !== 'pindah') {
+          const a = S.arsip[x.d.slice(0, 7)] ??= { masuk: 0, keluar: 0 };
+          a[x.g === 'masuk' ? 'masuk' : 'keluar'] += x.n;
+        }
+      });
+      S.tx = S.tx.filter(x => x.d >= batas);
+      S.setor = S.setor.filter(x => x.d === today());
     }
-
-    const todaySet = (p) => sum(S.setor.filter((x) => x.p === p.id && x.d === today()));
-
+    
+    // 5. KALKULASI GOAL & TAGIHAN
+    const todaySet = p => sum(S.setor.filter(x => x.p === p.id && x.d === today()));
     function need(p) {
       const days = Math.max(0, Math.round((dt(p.due) - dt(today())) / 864e5));
-      const left = Math.max(1, Math.floor((days * S.cfg.hari) / 7));
+      const left = Math.max(1, Math.floor(days * S.cfg.hari / 7));
       const harian = Math.ceil(Math.max(0, p.target - (p.saved - todaySet(p))) / left);
-      return {
-        days: Math.round((dt(p.due) - dt(today())) / 864e5),
-        harian,
-        kurang: Math.max(0, Math.min(harian - todaySet(p), p.target - p.saved))
-      };
+      return { days: Math.round((dt(p.due) - dt(today())) / 864e5), harian, kurang: Math.max(0, Math.min(harian - todaySet(p), p.target - p.saved)) };
     }
-
     const rencana = (target, saved, due) => {
       const days = Math.max(0, Math.round((dt(due) - dt(today())) / 864e5));
-      const n = Math.max(1, Math.floor((days * S.cfg.hari) / 7));
+      const n = Math.max(1, Math.floor(days * S.cfg.hari / 7));
       const h = Math.ceil(Math.max(0, target - saved) / n);
       return { h, m: Math.min(h * S.cfg.hari, Math.max(0, target - saved)) };
     };
+    const salam = () => { const h = new Date().getHours(); return h < 4 ? 'Selamat malam' : h < 11 ? 'Selamat pagi' : h < 15 ? 'Selamat siang' : h < 19 ? 'Selamat sore' : 'Selamat malam'; };
 
-    const salam = () => {
-      const h = new Date().getHours();
-      return h < 4
-        ? "Selamat malam"
-        : h < 11
-          ? "Selamat pagi"
-          : h < 15
-            ? "Selamat siang"
-            : h < 19
-              ? "Selamat sore"
-              : "Selamat malam";
-    };
-
+    // 6. SISTEM SARAN & INSIGHT (VISUAL)
     function saran() {
-      const out = S.tx.filter((x) => isOut(x) && x.g !== "pos");
-      const ym = today().slice(0, 7);
-      const hari = sum(out.filter((x) => x.d === today()));
-      const bulan = sum(out.filter((x) => x.d.startsWith(ym)));
-      const masuk = sum(S.tx.filter((x) => x.g === "masuk" && x.d.startsWith(ym)));
-      const w = [];
-
-      const lalu = out.filter((x) => x.d < today() && x.d >= addDays(today(), -30));
-      const hariLalu = new Set(lalu.map((x) => x.d)).size;
-      const rata = hariLalu ? sum(lalu) / hariLalu : 0;
-
-      if (S.limit > 0 && bulan > S.limit) {
-        w.push(["bad", "Batas bulanan terlewat", "Sudah keluar " + rp(bulan) + " dari batas " + rp(S.limit) + "."]);
-      } else if (S.limit > 0 && bulan >= S.limit * 0.8) {
-        w.push(["warn", "Hampir menyentuh batas bulanan", "Sisa " + rp(S.limit - bulan) + " untuk bulan ini."]);
-      }
-
-      if (hariLalu >= 3 && hari > rata * 1.5) {
-        w.push(["warn", "Hari ini lebih boros dari biasanya", "Keluar " + rp(hari) + ", biasanya sekitar " + rp(rata) + " per hari."]);
-      }
-
-      if (masuk > 0 && bulan > masuk) {
-        w.push(["bad", "Pengeluaran lebih besar dari pemasukan", "Bulan ini minus " + rp(bulan - masuk) + "."]);
-      }
-
+      const out = S.tx.filter(x => isOut(x) && x.g !== 'pos'), ym = today().slice(0, 7);
+      const hari = sum(out.filter(x => x.d === today())), bulan = sum(out.filter(x => x.d.startsWith(ym)));
+      const masuk = sum(S.tx.filter(x => x.g === 'masuk' && x.d.startsWith(ym))), w = [];
+      const lalu = out.filter(x => x.d < today() && x.d >= addDays(today(), -30));
+      const hariLalu = new Set(lalu.map(x => x.d)).size, rata = hariLalu ? sum(lalu) / hariLalu : 0;
+      
+      if (S.limit > 0 && bulan > S.limit) w.push(['bad', 'Batas bulanan terlewat', 'Sudah keluar ' + rp(bulan) + ' dari batas ' + rp(S.limit) + '.']);
+      else if (S.limit > 0 && bulan >= S.limit * .8) w.push(['warn', 'Hampir menyentuh batas bulanan', 'Sisa ' + rp(S.limit - bulan) + ' untuk bulan ini.']);
+      
+      if (hariLalu >= 3 && hari > rata * 1.5) w.push(['warn', 'Hari ini lebih boros dari biasanya', 'Keluar ' + rp(hari) + ', biasanya sekitar ' + rp(rata) + ' per hari.']);
+      if (masuk > 0 && bulan > masuk) w.push(['bad', 'Pengeluaran lebih besar dari pemasukan', 'Bulan ini minus ' + rp(bulan - masuk) + '.']);
+      
       return { bulan, masuk, w };
     }
 
-    const alerts = (w) =>
-      w
-        .map(
-          ([k, t, d]) =>
-            `<div class="alert ${k}" role="alert"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg><div><strong>${t}</strong>${d}</div></div>`
-        )
-        .join("");
+    function getSparkline() {
+      const days = Array.from({ length: 7 }, (_, i) => addDays(today(), -6 + i));
+      const vals = days.map(d => S.tx.filter(x => x.d <= d).reduce((t, x) => t + effect(x, S.wal[0]), 0));
+      if (vals.every(v => v === 0)) return '';
+      const min = Math.min(...vals), max = Math.max(...vals);
+      const range = max - min || 1;
+      const pts = vals.map((v, i) => {
+        const x = (i / 6) * 100;
+        const y = 100 - ((v - min) / range) * 100;
+        return `${x},${y}`;
+      }).join(' ');
+      return `<svg class="sparkline" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0,100 L${pts.replace(/ /g, ' L')} L100,100 Z" fill="rgba(255,255,255,0.15)"/><polyline points="${pts}" fill="none" stroke="rgba(255,255,255,0.8)" stroke-width="2" stroke-linejoin="round"/></svg>`;
+    }
 
-    function pesan() {
+    function getInsight() {
       const s = saran();
-      const perlu =
-        S.pos.reduce((t, p) => t + need(p).kurang, 0) +
-        S.tagihan.reduce((t, p) => t + need(p).kurang, 0);
-
-      if (s.w.length) return s.w[0][1] + ". Cek detailnya di bawah.";
-      if (!S.tx.some((x) => x.d === today())) return "Belum ada catatan hari ini. Ada transaksi?";
-      if (perlu) return "Jangan lupa sisihkan " + rp(perlu) + " buat Goal/Tagihan.";
-      return "Catatan hari ini rapi. Mantap!";
+      if (s.masuk === 0 && s.bulan === 0) return '';
+      if (s.masuk > s.bulan) {
+        const pct = Math.round((s.masuk - s.bulan) / s.masuk * 100);
+        if (pct > 20) return `<div class="insight-box"><div class="ic-wrap good"><svg class="ic" viewBox="0 0 24 24"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10zM8 12l3 3 5-5"/></svg></div><p><b>Keren banget!</b> Kamu berhasil menyisihkan <b>${pct}%</b> dari pemasukan bulan ini. Pertahankan!</p></div>`;
+        return `<div class="insight-box"><div class="ic-wrap good"><svg class="ic" viewBox="0 0 24 24"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10zM8 12l3 3 5-5"/></svg></div><p>Keuanganmu positif bulan ini. Sedikit lagi bisa hemat lebih banyak!</p></div>`;
+      }
+      if (s.bulan > s.masuk) return `<div class="insight-box"><div class="ic-wrap bad"><svg class="ic" viewBox="0 0 24 24"><path d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg></div><p>Waduh, pengeluaran lebih besar dari pemasukan. Coba tekan pengeluaran ya!</p></div>`;
+      return `<div class="insight-box"><div class="ic-wrap warn"><svg class="ic" viewBox="0 0 24 24"><path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></div><p>Keuanganmu stabil. Yuk mulai sisihkan untuk Goal atau Dana Darurat!</p></div>`;
     }
 
-    function preview() {
-      const t = angka("pt");
-      const due = $("pd").value;
-      const r = angka("pr");
-      const o = $("prev");
-
-      if (!(t > 0)) {
-        o.textContent = "Isi jumlah target dulu.";
-        return;
-      }
-      if (r > 0) {
-        const hari = Math.ceil((Math.ceil(t / r) * 7) / S.cfg.hari);
-        o.textContent =
-          hari > 3650
-            ? "Setorannya kekecilan, lebih dari 10 tahun."
-            : "Setor " + rp(r) + " per hari, tercapai sekitar " + tglth(addDays(today(), hari)) + ".";
-        return;
-      }
-      if (due > today()) {
-        const q = rencana(t, 0, due);
-        o.textContent = "Setor " + rp(q.h) + " per hari, atau " + rp(q.m) + " per minggu.";
-        return;
-      }
-      o.textContent = "Isi tanggal atau kesanggupan setor.";
+    function donutChart(cats, total) {
+      if (!total) return '';
+      const colors = ['#3b82f6', '#10b981', '#f59e0b', '#ef4444', '#8b5cf6', '#ec4899', '#14b8a6'];
+      let offset = 0;
+      const segments = cats.map((c, i) => {
+        const pct = c[1] / total;
+        const dash = pct * 100;
+        const gap = 100 - dash;
+        const el = `<circle cx="50" cy="50" r="40" stroke="${colors[i % colors.length]}" stroke-dasharray="${dash} ${gap}" stroke-dashoffset="${-offset}"/>`;
+        offset += dash;
+        return el;
+      }).join('');
+      const legend = cats.map((c, i) => `
+        <div class="legend-item">
+          <div class="legend-label"><span class="legend-dot" style="background:${colors[i % colors.length]}"></span>${esc(c[0])}</div>
+          <span>${Math.round(c[1] / total * 100)}%</span>
+        </div>
+      `).join('');
+      return `<div class="donut-container"><svg class="donut-svg" viewBox="0 0 100 100">${segments}</svg><div class="donut-legend">${legend}</div></div>`;
     }
 
-    const progres = (x, t = "goal") => {
-      const q = need(x);
-      const pct = Math.min(100, Math.floor((x.saved / x.target) * 100));
+    // 7. KOMPONEN VISUAL & TEMPLATE HTML
+    const emptySVG = `<svg viewBox="0 0 24 24"><path d="M4 4h16v16H4zM4 10h16M8 15h8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+    const progres = (x, t = 'goal') => {
+      const q = need(x), r = rencana(x.target, x.saved, x.due);
+      const pct = Math.min(100, Math.floor(x.saved / x.target * 100));
       const done = x.saved >= x.target;
-      const st = done ? ["ok", "Tercapai"] : q.days < 0 ? ["bad", "Lewat tenggat"] : ["", q.days + " hari lagi"];
-
-      return `<div class="goal" style="margin-bottom:20px">
-        <div class="head"><span style="font-weight:600;font-size:15px">${esc(x.nama)} <small class="mut">(${esc(x.w || "Cash")})</small></span><span class="pill ${st[0]}">${st[1]}</span></div>
-        <div class="bar"><i style="width:${pct}%"></i></div>
-        <div class="head mut" style="margin-bottom:8px"><span>${rp(x.saved)} dari ${rp(x.target)}</span><span>${done ? "Lunas" : rp(q.harian) + "/hari"}</span></div>
-        ${x.saved < x.target && q.kurang > 0 ? `<button class="pri wide" style="padding:10px;font-size:13px" data-a="${t === "goal" ? "in" : "inT"}" data-p="${x.id}" data-n="${q.kurang}">Sisihkan ${rp(q.kurang)} hari ini</button>` : ""}
+      const st = done ? ['ok', 'Tercapai'] : q.days < 0 ? ['bad', 'Lewat'] : ['', q.days + ' hr'];
+      return `<div class="goal" style="margin-bottom:14px">
+        <div class="head" style="margin-bottom:6px">
+          <span style="font-weight:600;font-size:13px">${esc(x.nama)} <small class="mut">(${esc(x.w || 'Cash')})</small></span>
+          <span class="pill ${st[0]}">${st[1]}</span>
+        </div>
+        <div class="bar" style="margin:6px 0"><i style="width:${pct}%"></i></div>
+        <div class="head mut" style="margin-bottom:6px;font-size:11px">
+          <span>${rp(x.saved)} dari ${rp(x.target)}</span>
+          <span>${done ? 'Lunas' : rp(q.harian) + '/hari'}</span>
+        </div>
+        ${x.saved < x.target ? `<button class="pri wide" style="padding:8px;font-size:11px;border-radius:8px" data-a="${t === 'goal' ? 'in' : 'inT'}" data-p="${x.id}" data-n="${q.kurang}">Sisihkan ${rp(q.kurang)} hari ini</button>` : ''}
       </div>`;
     };
 
@@ -1237,7 +914,7 @@
       Gaji: '<path d="M3 6h18v12H3zM12 9v6M9.5 12h5"/>',
       Usaha: '<path d="M4 10h16v10H4zM3 10l2-6h14l2 6M10 20v-6h4v6"/>',
       Bonus: '<path d="M4 10h16v10H4zM3 7h18v3H3zM12 7v13M12 7C8 7 7 3 9.5 3S12 7 12 7s0-4 2.5-4S16 7 12 7"/>',
-      "Lain masuk": '<path d="M12 4v12M7 11l5 5 5-5M5 20h14"/>',
+      'Lain masuk': '<path d="M12 4v12M7 11l5 5 5-5M5 20h14"/>',
       Makan: '<path d="M6 3v7a2 2 0 0 0 4 0V3M8 12v9M17 3c-3 3-3 8 0 10v8"/>',
       Transport: '<path d="M5 17V6h14v11zM5 11h14M7 17v3M17 17v3M8 14h.01M16 14h.01"/>',
       Pulsa: '<path d="M7 3h10v18H7zM11 18h2"/>',
@@ -1258,660 +935,353 @@
       Tagihan: '<path d="M4 4h16v16H4zM8 8h8M8 12h8M8 16h5"/>',
       Dompet: '<path d="M4 6h16v12H4zM16 12h2"/><circle cx="16" cy="12" r="2"/>'
     };
+    
+    const icon = k => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${ICON[k] || ICON.Catat}</svg>`;
+    const pulih = () => `<label for="rs">Tempel teks cadangan</label><textarea id="rs" rows="2" style="width:100%"></textarea><button class="wide" data-a="pulih">Pulihkan data</button>`;
+    const row = (a, b, c = '') => `<div class="row"><span>${a}</span><b class="${c}">${b}</b></div>`;
+    const card = (h, b) => `<div class="card">${h ? `<h2>${h}</h2>` : ''}${b}</div>`;
+    const bar = (a, b) => `<div class="bar ${a > b ? 'over' : ''}"><i style="width:${b > 0 ? Math.min(100, Math.max(0, a / b * 100)) : 0}%"></i></div>`;
+    const opts = sel => WAL.map(w => `<option ${w === sel ? 'selected' : ''}>${esc(w)}</option>`).join('');
+    const amt = (id, ph, cls = '', v = '') => `<input id="${id}" class="${cls}" data-money type="text" inputmode="numeric" autocomplete="off" placeholder="${/^\d+$/.test(ph) ? ribu(ph) : ph}" value="${v === '' ? '' : ribu(v)}">`;
+    const txRow = x => `<div class="row"><span>${esc(x.c)}<br><span class="mut">${esc(x.g === 'pindah' ? x.w + ' ke ' + x.to : x.w)}${x.note ? ' · ' + esc(x.note) : ''}</span></span><span><b>${x.g === 'masuk' ? '+' : x.g === 'pindah' ? '' : '-'}${rp(x.n)}</b> <button class="link bad" data-a="del" data-i="${x.id}" aria-label="Hapus ${esc(x.c)}">×</button></span></div>`;
 
-    const icon = (k) => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${ICON[k] || ICON.Catat}</svg>`;
-
-    let tab = "Beranda";
-    let kind = "keluar";
-    let day = today();
-    let month = today().slice(0, 7);
-
-    const $ = (id) => document.getElementById(id);
-
-    const say = (m) => {
-      const e = $("msg");
-      clearTimeout(say.t);
-      e.textContent = m;
-      if (m) say.t = setTimeout(() => { e.textContent = ""; }, 4000);
-    };
-
-    const pulih = () =>
-      `<label for="rs">Tempel teks cadangan</label><textarea id="rs" rows="3" style="width:100%"></textarea><button class="wide" data-a="pulih">Pulihkan data</button>`;
-
-    const row = (a, b, c = "") => `<div class="row"><span>${a}</span><b class="${c}">${b}</b></div>`;
-    const card = (h, b) => `<div class="card">${h ? `<h2>${h}</h2>` : ""}${b}</div>`;
-    const bar = (a, b) =>
-      `<div class="bar ${a > b ? "over" : ""}"><i style="width:${b > 0 ? Math.min(100, Math.max(0, (a / b) * 100)) : 0}%"></i></div>`;
-    const opts = (sel) => WAL.map((w) => `<option ${w === sel ? "selected" : ""}>${esc(w)}</option>`).join("");
-    const ribu = (v) => Number(v).toLocaleString("id-ID");
-    const angka = (id) => Number($(id).value.replace(/\D/g, ""));
-    const amt = (id, ph, cls = "", v = "") =>
-      `<input id="${id}" class="${cls}" data-money type="text" inputmode="numeric" autocomplete="off" placeholder="${/^\d+$/.test(ph) ? ribu(ph) : ph}" value="${v === "" ? "" : ribu(v)}">`;
-
-    const txRow = (x) =>
-      `<div class="row"><span>${esc(x.c)}<br><span class="mut">${esc(x.g === "pindah" ? x.w + " ke " + x.to : x.w)}${x.note ? " · " + esc(x.note) : ""}</span></span><span><b>${x.g === "masuk" ? "+" : x.g === "pindah" ? "" : "-"}${rp(x.n)}</b> <button class="link bad" data-a="del" data-i="${x.id}" aria-label="Hapus ${esc(x.c)}">×</button></span></div>`;
-
-    /* --- LOGIKA CUSTOM MODAL --- */
-    let modalCallback = null;
-
+    // 8. FUNGSI MODAL POPUP
     function openModal(title, desc, defVal, cb) {
-      $("modal-title").textContent = title;
-      $("modal-desc").textContent = desc;
-      const inp = $("modal-input");
-      inp.value = defVal ? ribu(defVal) : "";
+      $('modal-title').textContent = title;
+      $('modal-desc').textContent = desc;
+      const inp = $('modal-input');
+      inp.value = defVal ? ribu(defVal) : '';
       modalCallback = cb;
-      $("modal").classList.add("show");
+      $('modal').classList.add('show');
       setTimeout(() => inp.focus(), 100);
     }
-
     function closeModal() {
-      $("modal").classList.remove("show");
+      $('modal').classList.remove('show');
       modalCallback = null;
     }
-
-    $("modal-cancel").addEventListener("click", closeModal);
-
-    $("modal").addEventListener("click", (e) => {
-      if (e.target === $("modal")) closeModal();
+    $('modal-input').addEventListener('input', function(e) {
+      const d = e.target.value.replace(/\D/g, '').slice(0, 12);
+      e.target.value = d ? ribu(d) : '';
     });
-
-    $("modal-input").addEventListener("input", (e) => {
-      const d = e.target.value.replace(/\D/g, "").slice(0, 12);
-      e.target.value = d ? ribu(d) : "";
-    });
-
-    $("modal-input").addEventListener("keydown", (e) => {
-      if (e.key === "Enter") $("modal-submit").click();
-      if (e.key === "Escape") closeModal();
-    });
-
-    $("modal-submit").addEventListener("click", () => {
+    $('modal-submit').addEventListener('click', function() {
       if (modalCallback) {
-        const val = $("modal-input").value;
+        const val = $('modal-input').value;
         modalCallback(val);
       }
       closeModal();
     });
 
+    // 9. TEMPLATE HALAMAN (VIEWS)
     const V = {
       Mulai() {
-        return (
-          card(
-            "Halo, aku bantu catat keuanganmu",
-            `<p class="mut">Isi sekali saja. Semua bisa diubah nanti.</p><label for="on">Nama panggilan</label><input id="on" maxlength="24" autocomplete="off" placeholder="Nama kamu"><label for="os">Uang cash sekarang (Rp)</label>${amt("os", "0")}<label for="ol">Batas pengeluaran per bulan (boleh dikosongkan)</label>${amt("ol", "Opsional")}<button class="pri wide save" data-a="mulai">Mulai</button>`
-          ) + card("Sudah punya cadangan?", pulih())
-        );
+        return card('Halo, aku bantu catat keuanganmu', `<p class="mut">Isi sekali saja. Semua bisa diubah nanti.</p><label for="on">Nama panggilan</label><input id="on" maxlength="24" autocomplete="off" placeholder="Nama kamu"><label for="os">Uang cash sekarang (Rp)</label>${amt('os', '0')}<label for="ol">Batas pengeluaran per bulan (boleh dikosongkan)</label>${amt('ol', 'Opsional')}<button class="pri wide save" data-a="mulai">Mulai</button>`) + card('Sudah punya cadangan?', pulih());
       },
-
       Beranda() {
-        const s = saran();
-        const keluar = sum(S.tx.filter((x) => isOut(x) && x.d.startsWith(today().slice(0, 7))));
+        const s = saran(), keluar = sum(S.tx.filter(x => isOut(x) && x.d.startsWith(today().slice(0, 7))));
         const last = [...S.tx].sort((a, b) => b.d.localeCompare(a.d) || b.id - a.id).slice(0, 4);
-        const ingat =
-          S.pos
-            .filter((x) => need(x).days <= 7)
-            .map((x) => {
-              const d = need(x).days;
-              return row(esc(x.nama), d < 0 ? "Telat " + -d + " hari" : d === 0 ? "Hari ini" : d + " hari lagi", d <= 0 ? "bad" : "");
-            })
-            .join("") +
-          S.tagihan
-            .filter((x) => need(x).days <= 7)
-            .map((x) => {
-              const d = need(x).days;
-              return row(esc(x.nama), d < 0 ? "Telat " + -d + " hari" : d === 0 ? "Hari ini" : d + " hari lagi", d <= 0 ? "bad" : "");
-            })
-            .join("");
-
-        let rekDarurat = "";
+        const ingat = S.pos.filter(x => need(x).days <= 7).map(x => { const d = need(x).days; return row(esc(x.nama), d < 0 ? 'Telat ' + -d + ' hari' : d === 0 ? 'Hari ini' : d + ' hari lagi', d <= 0 ? 'bad' : ''); }).join('') + S.tagihan.filter(x => need(x).days <= 7).map(x => { const d = need(x).days; return row(esc(x.nama), d < 0 ? 'Telat ' + -d + ' hari' : d === 0 ? 'Hari ini' : d + ' hari lagi', d <= 0 ? 'bad' : ''); }).join('');
+        let rekDarurat = '';
         if (S.daruratPct > 0 && S.darurat < (S.daruratTarget || s.masuk * 3)) {
           const rec = Math.round(s.masuk * (S.daruratPct / 100));
-          if (rec > 0) {
-            rekDarurat = `<div class="alert warn" style="margin-bottom:16px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg><div><strong>Rekomendasi Dana Darurat</strong>Sisihkan ${rp(rec)} (${S.daruratPct}%) dari pemasukan bulan ini buat jaga-jaga.</div></div>`;
-          }
+          if (rec > 0) rekDarurat = `<div class="alert warn" style="margin-bottom:8px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg><div><strong>Rekomendasi Dana Darurat</strong>Sisihkan ${rp(rec)} (${S.daruratPct}%) bulan ini.</div></div>`;
         }
-
-        return `${S.demo ? '<div class="demo"><span>Data contoh.</span><button class="link" data-a="empty">Mulai dari nol</button></div>' : ""}
-          <section class="hero"><span class="lbl">Saldo Bersih (Bisa Dipakai)</span><strong>${rp(danaBersih())}</strong><span class="lbl">Total Asli: ${rp(total())}</span><div class="trio"><div><span>Pemasukan bulan ini</span><b>${rp(s.masuk)}</b></div><div><span>Pengeluaran bulan ini</span><b>${rp(keluar)}</b></div></div></section>
-          ${rekDarurat}
-          <div class="act">${[["keluar", "Catat", "Pengeluaran"], ["masuk", "Lain masuk", "Pemasukan"], ["pindah", "Pindah", "Transfer"]].map(([k, i, l]) => `<button data-a="new" data-k="${k}"><span class="dotic ${k}">${icon(i)}</span>${l}</button>`).join("")}</div>
-          ${alerts(s.w)}
-          ${S.limit > 0 ? card("", `<div class="head"><h2>Batas bulan ini</h2><button class="link" data-a="tab" data-t="Atur">Ubah</button></div><div class="bar ${s.bulan > S.limit ? "over" : ""}"><i style="width:${Math.min(100, (s.bulan / S.limit) * 100)}%"></i></div><div class="head mut"><span>Terpakai ${rp(s.bulan)}</span><span>dari ${rp(S.limit)}</span></div>`) : ""}
-          ${card("Dana Darurat", `
-            <div class="amount" style="display:flex;justify-content:space-between;align-items:center;margin-top:0">
-              <strong>${rp(S.darurat)}</strong>
-              <button class="link" data-a="tab" data-t="Atur">Atur</button>
-            </div>
-            <div class="bar"><i style="width:${S.daruratTarget ? Math.min(100, (S.darurat / S.daruratTarget) * 100) : 0}%"></i></div>
-            <div class="head mut"><span>Target: ${rp(S.daruratTarget)}</span><span>${S.daruratTarget ? Math.floor((S.darurat / S.daruratTarget) * 100) + "%" : "Belum diset"}</span></div>
-            <div class="two" style="margin-top:12px;margin-bottom:0">
-              <button class="pri" data-a="inD">Isi Darurat</button>
-              <button data-a="outD" ${S.darurat <= 0 ? "disabled" : ""}>Tarik</button>
-            </div>
-          `)}
-          ${card("", `<div class="head"><h2>Tagihan</h2><button class="link" data-a="tab" data-t="Tagihan">Lihat</button></div>${S.tagihan.map((x) => progres(x, "tagihan")).join("") || '<p class="mut" style="margin:0">Belum ada tagihan.</p>'}`)}
-          ${card("", `<div class="head"><h2>Goal</h2><button class="link" data-a="tab" data-t="Tabungan">Lihat</button></div>${S.pos.map((x) => progres(x, "goal")).join("") || '<p class="mut" style="margin:0">Belum ada goal.</p>'}`)}
-          ${ingat ? card("Segera Jatuh Tempo", ingat) : ""}
-          ${card("", `<div class="head"><h2>Transaksi Terakhir</h2><button class="link" data-a="tab" data-t="Harian">Lihat</button></div>${last.map((x) => `<div class="row tx"><span class="dotic ${x.g === "masuk" ? "masuk" : x.g === "pindah" ? "pindah" : "keluar"}">${icon(x.g === "masuk" ? "Lain masuk" : x.g === "pindah" ? "Pindah" : "Catat")}</span><span class="tname">${esc(x.c)}<small>${tgl(x.d)}</small></span><b class="${x.g === "masuk" ? "good" : ""}">${x.g === "masuk" ? "+" : x.g === "pindah" ? "" : "-"}${rp(x.n)}</b></div>`).join("") || '<p class="mut">Belum ada transaksi.</p>'}`)}
-          <p class="mut" style="text-align:center;font-size:11px;margin-top:10px">Dibuat oleh <b>rakitara</b></p>`;
+        return `${S.demo ? '<div class="demo"><span>Data contoh.</span><button class="link" data-a="empty">Mulai dari nol</button></div>' : ''}
+        <section class="hero">
+          ${getSparkline()}
+          <span class="lbl">Saldo Bersih (Bisa Dipakai)</span>
+          <strong>${rp(danaBersih())}</strong>
+          <span class="lbl">Total Asli: ${rp(total())}</span>
+          <div class="trio">
+            <div><span>Pemasukan bulan ini</span><b>${rp(s.masuk)}</b></div>
+            <div><span>Pengeluaran bulan ini</span><b>${rp(keluar)}</b></div>
+          </div>
+        </section>
+        ${getInsight()}
+        <div class="act">
+          ${[['keluar', 'Catat', 'Pengeluaran'], ['masuk', 'Lain masuk', 'Pemasukan'], ['pindah', 'Pindah', 'Transfer']].map(([k, i, l]) => `<button data-a="new" data-k="${k}"><span class="dotic ${k}">${icon(i)}</span>${l}</button>`).join('')}
+        </div>
+        ${rekDarurat}
+        ${S.limit > 0 ? card('', `<div class="head"><h2>Batas bulan ini</h2><button class="link" data-a="tab" data-t="Atur">Ubah</button></div><div class="bar ${s.bulan > S.limit ? 'over' : ''}"><i style="width:${Math.min(100, s.bulan / S.limit * 100)}%"></i></div><div class="head mut" style="margin-bottom:0"><span>Terpakai ${rp(s.bulan)}</span><span>dari ${rp(S.limit)}</span></div>`) : ''}
+        ${card('Dana Darurat', `<div class="amount" style="display:flex;justify-content:space-between;align-items:center;margin-top:0"><strong>${rp(S.darurat)}</strong><button class="link" data-a="tab" data-t="Atur">Atur</button></div><div class="bar"><i style="width:${S.daruratTarget ? Math.min(100, S.darurat / S.daruratTarget * 100) : 0}%"></i></div><div class="head mut" style="margin-bottom:0"><span>Target: ${rp(S.daruratTarget)}</span><span>${S.daruratTarget ? Math.floor(S.darurat / S.daruratTarget * 100) + '%' : 'Belum diset'}</span></div><div class="two" style="margin-top:10px;margin-bottom:0"><button class="pri" data-a="inD">Isi Darurat</button><button data-a="outD" ${S.darurat <= 0 ? 'disabled' : ''}>Tarik</button></div>`)}
+        ${card('', `<div class="head"><h2>Tagihan</h2><button class="link" data-a="tab" data-t="Tagihan">Lihat</button></div>${S.tagihan.map(x => progres(x, 'tagihan')).join('') || `<div class="empty-state">${emptySVG}<p>Belum ada tagihan.</p></div>`}`)}
+        ${card('', `<div class="head"><h2>Goal</h2><button class="link" data-a="tab" data-t="Tabungan">Lihat</button></div>${S.pos.map(x => progres(x, 'goal')).join('') || `<div class="empty-state">${emptySVG}<p>Belum ada goal.</p></div>`}`)}
+        ${ingat ? card('Segera Jatuh Tempo', ingat) : ''}
+        ${card('', `<div class="head"><h2>Transaksi Terakhir</h2><button class="link" data-a="tab" data-t="Harian">Lihat</button></div>${last.map(x => `<div class="row tx"><span class="dotic ${x.g === 'masuk' ? 'masuk' : x.g === 'pindah' ? 'pindah' : 'keluar'}">${icon(x.g === 'masuk' ? 'Lain masuk' : x.g === 'pindah' ? 'Pindah' : 'Catat')}</span><span class="tname">${esc(x.c)}<small>${tgl(x.d)}</small></span><b class="${x.g === 'masuk' ? 'good' : ''}">${x.g === 'masuk' ? '+' : x.g === 'pindah' ? '' : '-'}${rp(x.n)}</b></div>`).join('') || `<div class="empty-state">${emptySVG}<p>Belum ada transaksi.</p></div>`}`)}
+        <p class="mut" style="text-align:center;font-size:10px;margin-top:4px">Dibuat oleh <b>rakitara</b></p>`;
       },
-
       Catat() {
-        const seg = `<div class="seg">${[["keluar", "Pengeluaran"], ["masuk", "Pemasukan"], ["pindah", "Transfer"]].map(([k, l]) => `<button data-a="kind" data-k="${k}" class="${k === kind ? "sel" : ""}">${l}</button>`).join("")}</div>`;
-        if (kind === "pindah" && WAL.length < 2) {
-          return (
-            seg +
-            card(
-              "Butuh dua dompet",
-              `<p class="mut">Tambah satu dompet lagi untuk memindahkan saldo.</p><input id="n" hidden><button class="pri wide" data-a="tab" data-t="Dompet">Tambah dompet</button>`
-            )
-          );
-        }
-        return (
-          seg +
-          card(
-            "",
-            `<label for="n">Jumlah</label><div class="money"><span>Rp</span>${amt("n", "0", "amt")}</div>
-            ${kind === "pindah"
-              ? `<label for="w">Dari</label><select id="w">${opts(WAL[0])}</select><label for="to">Ke</label><select id="to">${opts(WAL[1])}</select>`
-              : `<label for="ket">${kind === "masuk" ? "Dari mana" : "Untuk apa"}</label><input id="ket" maxlength="40" autocomplete="off" placeholder="${kind === "masuk" ? "Contoh: gaji" : "Contoh: makan siang"}"><label for="w">Dompet</label><select id="w">${opts(WAL[0])}</select>`}
-            <label for="d">Tanggal</label><input id="d" type="date" value="${today()}" max="${today()}" min="${addMonths(today().slice(0, 7) + "-01", -2)}"><label for="note">Catatan</label><input id="note" placeholder="Opsional"><button class="pri wide save" data-a="simpan">Simpan</button>`
-          )
-        );
+        const seg = `<div class="seg">${[['keluar', 'Pengeluaran'], ['masuk', 'Pemasukan'], ['pindah', 'Transfer']].map(([k, l]) => `<button data-a="kind" data-k="${k}" class="${k === kind ? 'sel' : ''}">${l}</button>`).join('')}</div>`;
+        if (kind === 'pindah' && WAL.length < 2) return seg + card('Butuh dua dompet', `<p class="mut">Tambah satu dompet lagi untuk memindahkan saldo.</p><input id="n" hidden><button class="pri wide" data-a="tab" data-t="Dompet">Tambah dompet</button>`);
+        return seg + card('', `<label for="n">Jumlah</label><div class="money"><span>Rp</span>${amt('n', '0', 'amt')}</div>
+        ${kind === 'pindah' ? `<label for="w">Dari</label><select id="w">${opts(WAL[0])}</select><label for="to">Ke</label><select id="to">${opts(WAL[1])}</select>` : `<label for="ket">${kind === 'masuk' ? 'Dari mana' : 'Untuk apa'}</label><input id="ket" maxlength="40" autocomplete="off" placeholder="${kind === 'masuk' ? 'Contoh: gaji' : 'Contoh: makan siang'}"><label for="w">Dompet</label><select id="w">${opts(WAL[0])}</select>`}
+        <label for="d">Tanggal</label><input id="d" type="date" value="${today()}" max="${today()}" min="${addMonths(today().slice(0, 7) + '-01', -2)}">
+        <label for="note">Catatan</label><input id="note" placeholder="Opsional">
+        <button class="pri wide save" data-a="simpan">Simpan</button>`);
       },
-
       Dompet() {
-        return (
-          card("Ringkasan Dompet", WAL.map((w) => row(esc(w), rp(saldo(w)))).join("")) +
-          card(
-            "Kelola Dompet",
-            WAL.map((w, i) => `<div class="row"><span>${esc(w)}</span><span><b>${rp(saldo(w))}</b>${i ? ` <button class="link bad" data-a="hapusw" data-i="${i}">Hapus</button>` : ""}</span></div>`).join("") +
-              `<label for="wn">Nama dompet</label><input id="wn" maxlength="24" placeholder="Contoh: BCA, SeaBank, ShopeePay"><label for="ws">Saldo sekarang</label>${amt("ws", "0")}<button class="pri wide" data-a="addw">Tambah dompet</button>`
-          )
-        );
+        return card('Ringkasan Dompet', WAL.map(w => row(esc(w), rp(saldo(w)))).join('')) +
+        card('Kelola Dompet', WAL.map((w, i) => `<div class="row"><span>${esc(w)}</span><span><b>${rp(saldo(w))}</b>${i ? ` <button class="link bad" data-a="hapusw" data-i="${i}">Hapus</button>` : ''}</span></div>`).join('') + `<label for="wn">Nama dompet</label><input id="wn" maxlength="24" placeholder="Contoh: BCA, SeaBank, ShopeePay"><label for="ws">Saldo sekarang</label>${amt('ws', '0')}<button class="pri wide" data-a="addw">Tambah dompet</button>`);
       },
-
       Harian() {
-        const t = S.tx.filter((x) => x.d === day);
-        const m = sum(t.filter((x) => x.g === "masuk"));
-        const k = sum(t.filter(isOut));
-        return (
-          card(
-            "",
-            `<div class="grid" style="grid-template-columns:auto 1fr auto;align-items:center"><button class="pri" data-a="day" data-n="-1" aria-label="Hari sebelumnya" style="padding:10px">‹</button><input id="pick" type="date" value="${day}" aria-label="Pilih tanggal" style="margin:0;text-align:center"><button class="pri" data-a="day" data-n="1" aria-label="Hari berikutnya" style="padding:10px">›</button></div>`
-          ) +
-          card(tgl(day), row("Masuk", rp(m)) + row("Keluar", rp(k)) + row("Sisa hari itu", rp(m - k), m < k ? "bad" : "")) +
-          card("Rincian", t.map(txRow).join("") || '<span class="mut">Nggak ada catatan di tanggal ini.</span>')
-        );
+        const t = S.tx.filter(x => x.d === day), m = sum(t.filter(x => x.g === 'masuk')), k = sum(t.filter(isOut));
+        return card('', `<div class="grid" style="grid-template-columns:auto 1fr auto;align-items:center"><button class="pri" data-a="day" data-n="-1" aria-label="Hari sebelumnya" style="padding:10px">‹</button><input id="pick" type="date" value="${day}" aria-label="Pilih tanggal" style="margin:0;text-align:center"><button class="pri" data-a="day" data-n="1" aria-label="Hari berikutnya" style="padding:10px">›</button></div>`) +
+        card(tgl(day), row('Masuk', rp(m)) + row('Keluar', rp(k)) + row('Sisa hari itu', rp(m - k), m < k ? 'bad' : '')) +
+        card('Rincian', t.map(txRow).join('') || `<div class="empty-state">${emptySVG}<p>Nggak ada catatan di tanggal ini.</p></div>`);
       },
-
       Bulan() {
-        const months = [0, 1, 2].map((i) => addMonths(today().slice(0, 7) + "-01", -i).slice(0, 7));
-        const t = S.tx.filter((x) => x.d.startsWith(month));
-        const inn = t.filter((x) => x.g === "masuk");
-        const out = t.filter(isOut);
-        const m = sum(inn);
-        const k = sum(out);
-        const group = (a, key) => a.reduce((o, x) => ((o[x[key]] = (o[x[key]] || 0) + x.n), o), {});
-        const cats = Object.entries(group(out, "c")).sort((a, b) => b[1] - a[1]);
-        const days = [...new Set(t.filter((x) => x.g !== "pindah").map((x) => x.d))].sort().reverse();
-        const nin = new Set(inn.map((x) => x.d)).size;
-        const best = Object.entries(group(inn, "d")).sort((a, b) => b[1] - a[1])[0];
-        const [yy, mm] = month.split("-").map(Number);
-        const len = new Date(yy, mm, 0).getDate();
-        const di = group(inn, "d");
-        const dk = group(out, "d");
-        const max = Math.max(1, ...Object.values(di), ...Object.values(dk));
-        const key = (i) => month + "-" + String(i + 1).padStart(2, "0");
-
-        const chart = `<svg class="chart" viewBox="0 0 ${len * 10} 100" preserveAspectRatio="none" role="img" aria-label="Masuk dan keluar per hari">${Array.from({ length: len }, (_, i) => {
-          const u = ((di[key(i)] || 0) / max) * 98;
-          const v = ((dk[key(i)] || 0) / max) * 98;
-          return `<rect class="in" x="${i * 10 + 1}" y="${100 - u}" width="4" height="${u}"/><rect class="out" x="${i * 10 + 5}" y="${100 - v}" width="4" height="${v}"/>`;
-        }).join("")}</svg><div class="split"><span>Tgl 1</span><span><i class="dot in"></i>Masuk <i class="dot out"></i>Keluar</span><span>Tgl ${len}</span></div>`;
-
-        return (
-          card("", `<select id="month" aria-label="Pilih bulan" style="margin:0">${months.map((x) => `<option value="${x}" ${x === month ? "selected" : ""}>${bln(x)}</option>`).join("")}</select>`) +
-          card(
-            "Rekap",
-            row("Total pendapatan", rp(m)) +
-              row("Total pengeluaran", rp(k)) +
-              row("Bersih", rp(m - k), m < k ? "bad" : "") +
-              row("Rata-rata masuk per hari", rp(nin ? m / nin : 0)) +
-              (best ? row("Pemasukan tertinggi", tgl(best[0]) + ", " + rp(best[1])) : "")
-          ) +
-          card("Grafik harian", chart) +
-          card("Uang lari ke mana", cats.map(([c, n]) => row(esc(c), rp(n) + " (" + Math.round((n / k) * 100) + "%)") + bar(n, k)).join("") || '<span class="mut">Belum ada pengeluaran.</span>') +
-          card(
-            "Per hari",
-            days
-              .map((d) => {
-                const a = t.filter((x) => x.d === d);
-                return `<div class="row"><button class="link" data-a="open" data-d="${d}">${tgl(d)}</button><span style="text-align:right">+${rp(sum(a.filter((x) => x.g === "masuk")))}<br>-${rp(sum(a.filter(isOut)))}</span></div>`;
-              })
-              .join("") || '<span class="mut">Belum ada catatan.</span>'
-          )
-        );
+        const months = [0, 1, 2].map(i => addMonths(today().slice(0, 7) + '-01', -i).slice(0, 7));
+        const t = S.tx.filter(x => x.d.startsWith(month)), inn = t.filter(x => x.g === 'masuk'), out = t.filter(isOut), m = sum(inn), k = sum(out);
+        const group = (a, key) => a.reduce((o, x) => (o[x[key]] = (o[x[key]] || 0) + x.n, o), {});
+        const cats = Object.entries(group(out, 'c')).sort((a, b) => b[1] - a[1]);
+        const days = [...new Set(t.filter(x => x.g !== 'pindah').map(x => x.d))].sort().reverse();
+        const nin = new Set(inn.map(x => x.d)).size;
+        const best = Object.entries(group(inn, 'd')).sort((a, b) => b[1] - a[1])[0];
+        const [yy, mm] = month.split('-').map(Number), len = new Date(yy, mm, 0).getDate();
+        const di = group(inn, 'd'), dk = group(out, 'd'), max = Math.max(1, ...Object.values(di), ...Object.values(dk));
+        const key = i => month + '-' + String(i + 1).padStart(2, '0');
+        const chart = `<svg class="chart" viewBox="0 0 ${len * 10} 100" preserveAspectRatio="none" role="img" aria-label="Masuk dan keluar per hari">${Array.from({ length: len }, (_, i) => { const u = (di[key(i)] || 0) / max * 98, v = (dk[key(i)] || 0) / max * 98; return `<rect class="in" x="${i * 10 + 1}" y="${100 - u}" width="4" height="${u}"/><rect class="out" x="${i * 10 + 5}" y="${100 - v}" width="4" height="${v}"/>`; }).join('')}</svg><div class="split"><span>Tgl 1</span><span><i class="dot in"></i>Masuk <i class="dot out"></i>Keluar</span><span>Tgl ${len}</span></div>`;
+        const donut = donutChart(cats, k);
+        return card('', `<select id="month" aria-label="Pilih bulan" style="margin:0">${months.map(x => `<option value="${x}" ${x === month ? 'selected' : ''}>${bln(x)}</option>`).join('')}</select>`) +
+        card('Rekap', row('Total pendapatan', rp(m)) + row('Total pengeluaran', rp(k)) + row('Bersih', rp(m - k), m < k ? 'bad' : '') + row('Rata-rata masuk per hari', rp(nin ? m / nin : 0)) + (best ? row('Pemasukan tertinggi', tgl(best[0]) + ', ' + rp(best[1])) : '')) +
+        card('Grafik harian', chart) +
+        card('Uang lari ke mana', donut || `<div class="empty-state">${emptySVG}<p>Belum ada pengeluaran.</p></div>`) +
+        card('Per hari', days.map(d => { const a = t.filter(x => x.d === d); return `<div class="row"><button class="link" data-a="open" data-d="${d}">${tgl(d)}</button><span style="text-align:right">+${rp(sum(a.filter(x => x.g === 'masuk')))}<br>-${rp(sum(a.filter(isOut)))}</span></div>`; }).join('') || `<div class="empty-state">${emptySVG}<p>Belum ada catatan.</p></div>`);
       },
-
       Tabungan() {
-        const saved = locked();
-        const target = S.pos.reduce((t, p) => t + p.target, 0);
-        const kartu = (p) => {
-          const q = need(p);
-          const pct = Math.min(100, Math.floor((p.saved / p.target) * 100));
+        const saved = locked(), target = S.pos.reduce((t, p) => t + p.target, 0);
+        const kartu = p => {
+          const q = need(p), r = rencana(p.target, p.saved, p.due);
+          const pct = Math.min(100, Math.floor(p.saved / p.target * 100));
           const done = p.saved >= p.target;
-          const st = done ? ["ok", "Tercapai"] : q.days < 0 ? ["bad", "Lewat tenggat"] : ["", q.days + " hari lagi"];
-
-          return `<article class="card" style="margin-bottom:12px;box-shadow:none;border-color:var(--line)"><div class="head"><h2>${esc(p.nama)}</h2><span class="pill ${st[0]}">${st[1]}</span></div><div class="amount"><strong>${rp(p.saved)}</strong><span class="mut">dari ${rp(p.target)}</span></div><div class="bar"><i style="width:${pct}%"></i></div><div class="head mut"><span>${pct}% terkumpul</span><span>Kurang ${rp(Math.max(0, p.target - p.saved))}</span></div>
-            <div class="stats"><div><span>Dompet</span><b>${esc(p.w || "Cash")}</b></div><div><span>Per hari</span><b>${rp(q.harian)}</b></div><div><span>Tenggat</span><b>${tglth(p.due)}</b></div></div>
-            <label for="a-${p.id}">Jumlah</label>${amt("a-" + p.id, "Ketik nominal (Rp)")}<div class="two"><button class="pri" data-a="in" data-p="${p.id}">Setor</button><button data-a="out" data-p="${p.id}">Ambil</button></div>
-            <details><summary>Bayar atau ubah goal</summary><label for="w-${p.id}">Pilih Dompet</label><select id="w-${p.id}">${opts(p.w || WAL[0])}</select><button class="wide" data-a="bayar" data-p="${p.id}">Bayar sejumlah di atas</button>
-            <label for="t-${p.id}">Target</label>${amt("t-" + p.id, "Target", "", p.target)}<label for="d-${p.id}">Tenggat</label><input id="d-${p.id}" type="date" value="${p.due}"><button class="pri wide" data-a="ubah" data-p="${p.id}">Simpan perubahan</button> <button class="link bad" data-a="hapusp" data-p="${p.id}">Hapus goal</button></details></article>`;
+          const st = done ? ['ok', 'Tercapai'] : q.days < 0 ? ['bad', 'Lewat tenggat'] : ['', q.days + ' hari lagi'];
+          return `<article class="card" style="margin-bottom:10px;box-shadow:none;border-color:var(--line);padding:14px">
+            <div class="head"><h2>${esc(p.nama)}</h2><span class="pill ${st[0]}">${st[1]}</span></div>
+            <div class="amount"><strong>${rp(p.saved)}</strong><span class="mut">dari ${rp(p.target)}</span></div>
+            <div class="bar"><i style="width:${pct}%"></i></div>
+            <div class="head mut"><span>${pct}% terkumpul</span><span>Kurang ${rp(Math.max(0, p.target - p.saved))}</span></div>
+            <div class="stats"><div><span>Dompet</span><b>${esc(p.w || 'Cash')}</b></div><div><span>Per hari</span><b>${rp(q.harian)}</b></div><div><span>Tenggat</span><b>${tglth(p.due)}</b></div></div>
+            <label for="a-${p.id}">Jumlah</label>${amt('a-' + p.id, 'Ketik nominal (Rp)')}
+            <div class="two"><button class="pri" data-a="in" data-p="${p.id}">Setor</button><button data-a="out" data-p="${p.id}">Ambil</button></div>
+            <details><summary>Bayar atau ubah goal</summary><label for="w-${p.id}">Pilih Dompet</label><select id="w-${p.id}">${opts(p.w || WAL[0])}</select><button class="wide" data-a="bayar" data-p="${p.id}">Bayar sejumlah di atas</button><label for="t-${p.id}">Target</label>${amt('t-' + p.id, 'Target', '', p.target)}<label for="d-${p.id}">Tenggat</label><input id="d-${p.id}" type="date" value="${p.due}"><button class="pri wide" data-a="ubah" data-p="${p.id}">Simpan perubahan</button> <button class="link bad" data-a="hapusp" data-p="${p.id}">Hapus goal</button></details>
+          </article>`;
         };
-
-        return (
-          `<section class="hero" style="margin-bottom:16px"><span class="lbl">Terkumpul untuk semua goal</span><strong>${rp(saved)}</strong><div class="bar"><i style="width:${target ? Math.min(100, (saved / target) * 100) : 0}%"></i></div><span class="lbl">dari ${rp(target)}</span></section>` +
-          (S.pos.map(kartu).join("") || '<p class="mut">Belum ada goal. Buat yang pertama di bawah.</p>') +
-          `<details class="card" id="baru" ${S.pos.length ? "" : "open"}><summary>Buat goal baru</summary><label for="pn">Mau nabung buat apa</label><input id="pn" maxlength="30" placeholder="Beli HP"><label for="pt">Butuh berapa (Rp)</label>${amt("pt", "1000000")}<label for="pw">Pilih Dompet</label><select id="pw">${opts(WAL[0])}</select><label for="pd">Mau tercapai tanggal</label><input id="pd" type="date" min="${addDays(today(), 1)}"><label for="pr">Atau sanggup setor per hari (Rp)</label>${amt("pr", "Opsional")}<p id="prev" class="prev" aria-live="polite">Isi jumlah target dulu.</p><button class="pri wide" data-a="baru">Simpan goal</button></details>`
-        );
+        return `<section class="hero" style="margin-bottom:12px"><span class="lbl">Terkumpul untuk semua goal</span><strong>${rp(saved)}</strong><div class="bar"><i style="width:${target ? Math.min(100, saved / target * 100) : 0}%"></i></div><span class="lbl">dari ${rp(target)}</span></section>` +
+        (S.pos.map(kartu).join('') || `<div class="empty-state">${emptySVG}<p>Belum ada goal. Buat yang pertama di bawah.</p></div>`) +
+        `<details class="card" id="baru" ${S.pos.length ? '' : 'open'}><summary>Buat goal baru</summary><label for="pn">Mau nabung buat apa</label><input id="pn" maxlength="30" placeholder="Beli HP"><label for="pt">Butuh berapa (Rp)</label>${amt('pt', '1000000')}<label for="pw">Pilih Dompet</label><select id="pw">${opts(WAL[0])}</select><label for="pd">Mau tercapai tanggal</label><input id="pd" type="date" min="${addDays(today(), 1)}"><label for="pr">Atau sanggup setor per hari (Rp)</label>${amt('pr', 'Opsional')}<p id="prev" class="prev" aria-live="polite">Isi jumlah target dulu.</p><button class="pri wide" data-a="baru">Simpan goal</button></details>`;
       },
-
       Tagihan() {
-        const saved = totalTagihan();
-        const target = S.tagihan.reduce((t, p) => t + p.target, 0);
-        const kartu = (p) => {
-          const q = need(p);
-          const pct = Math.min(100, Math.floor((p.saved / p.target) * 100));
+        const saved = totalTagihan(), target = S.tagihan.reduce((t, p) => t + p.target, 0);
+        const kartu = p => {
+          const q = need(p), r = rencana(p.target, p.saved, p.due);
+          const pct = Math.min(100, Math.floor(p.saved / p.target * 100));
           const done = p.saved >= p.target;
-          const st = done ? ["ok", "Lunas"] : q.days < 0 ? ["bad", "Telat"] : ["", q.days + " hari lagi"];
-
-          return `<article class="card" style="margin-bottom:12px;box-shadow:none;border-color:var(--line)"><div class="head"><h2>${esc(p.nama)}</h2><span class="pill ${st[0]}">${st[1]}</span></div><div class="amount"><strong>${rp(p.saved)}</strong><span class="mut">dari ${rp(p.target)}</span></div><div class="bar"><i style="width:${pct}%"></i></div><div class="head mut"><span>${pct}% terkumpul</span><span>Kurang ${rp(Math.max(0, p.target - p.saved))}</span></div>
-            <div class="stats"><div><span>Dompet</span><b>${esc(p.w || "Cash")}</b></div><div><span>Per hari</span><b>${rp(q.harian)}</b></div><div><span>Tenggat</span><b>${tglth(p.due)}</b></div></div>
-            <label for="a-${p.id}">Jumlah</label>${amt("a-" + p.id, "Ketik nominal (Rp)")}<div class="two"><button class="pri" data-a="inT" data-p="${p.id}">Setor</button><button data-a="outT" data-p="${p.id}">Ambil</button></div>
-            <details><summary>Bayar atau ubah tagihan</summary><label for="w-${p.id}">Pilih Dompet</label><select id="w-${p.id}">${opts(p.w || WAL[0])}</select><button class="wide" data-a="bayarT" data-p="${p.id}">Bayar sejumlah di atas</button>
-            <label for="t-${p.id}">Target</label>${amt("t-" + p.id, "Target", "", p.target)}<label for="d-${p.id}">Tenggat</label><input id="d-${p.id}" type="date" value="${p.due}"><button class="pri wide" data-a="ubahT" data-p="${p.id}">Simpan perubahan</button> <button class="link bad" data-a="hapusT" data-p="${p.id}">Hapus tagihan</button></details></article>`;
+          const st = done ? ['ok', 'Lunas'] : q.days < 0 ? ['bad', 'Telat'] : ['', q.days + ' hari lagi'];
+          return `<article class="card" style="margin-bottom:10px;box-shadow:none;border-color:var(--line);padding:14px">
+            <div class="head"><h2>${esc(p.nama)}</h2><span class="pill ${st[0]}">${st[1]}</span></div>
+            <div class="amount"><strong>${rp(p.saved)}</strong><span class="mut">dari ${rp(p.target)}</span></div>
+            <div class="bar"><i style="width:${pct}%"></i></div>
+            <div class="head mut"><span>${pct}% terkumpul</span><span>Kurang ${rp(Math.max(0, p.target - p.saved))}</span></div>
+            <div class="stats"><div><span>Dompet</span><b>${esc(p.w || 'Cash')}</b></div><div><span>Per hari</span><b>${rp(q.harian)}</b></div><div><span>Tenggat</span><b>${tglth(p.due)}</b></div></div>
+            <label for="a-${p.id}">Jumlah</label>${amt('a-' + p.id, 'Ketik nominal (Rp)')}
+            <div class="two"><button class="pri" data-a="inT" data-p="${p.id}">Setor</button><button data-a="outT" data-p="${p.id}">Ambil</button></div>
+            <details><summary>Bayar atau ubah tagihan</summary><label for="w-${p.id}">Pilih Dompet</label><select id="w-${p.id}">${opts(p.w || WAL[0])}</select><button class="wide" data-a="bayarT" data-p="${p.id}">Bayar sejumlah di atas</button><label for="t-${p.id}">Target</label>${amt('t-' + p.id, 'Target', '', p.target)}<label for="d-${p.id}">Tenggat</label><input id="d-${p.id}" type="date" value="${p.due}"><button class="pri wide" data-a="ubahT" data-p="${p.id}">Simpan perubahan</button> <button class="link bad" data-a="hapusT" data-p="${p.id}">Hapus tagihan</button></details>
+          </article>`;
         };
-
-        return (
-          `<section class="hero" style="margin-bottom:16px"><span class="lbl">Terkumpul untuk tagihan</span><strong>${rp(saved)}</strong><div class="bar"><i style="width:${target ? Math.min(100, (saved / target) * 100) : 0}%"></i></div><span class="lbl">dari ${rp(target)}</span></section>` +
-          (S.tagihan.map(kartu).join("") || '<p class="mut">Belum ada tagihan. Buat yang pertama di bawah.</p>') +
-          `<details class="card" id="baruT" ${S.tagihan.length ? "" : "open"}><summary>Buat tagihan baru</summary><label for="pnT">Nama tagihan</label><input id="pnT" maxlength="30" placeholder="Kos, Listrik, dll"><label for="ptT">Total tagihan (Rp)</label>${amt("ptT", "1000000")}<label for="pwT">Pilih Dompet</label><select id="pwT">${opts(WAL[0])}</select><label for="pdT">Jatuh tempo</label><input id="pdT" type="date" min="${today()}"><label for="puT">Ulangi tiap berapa bulan (0 = sekali saja)</label>${amt("puT", "0", "", 0)}<button class="pri wide" data-a="buatT">Simpan tagihan</button></details>`
-        );
+        return `<section class="hero" style="margin-bottom:12px"><span class="lbl">Terkumpul untuk tagihan</span><strong>${rp(saved)}</strong><div class="bar"><i style="width:${target ? Math.min(100, saved / target * 100) : 0}%"></i></div><span class="lbl">dari ${rp(target)}</span></section>` +
+        (S.tagihan.map(kartu).join('') || `<div class="empty-state">${emptySVG}<p>Belum ada tagihan. Buat yang pertama di bawah.</p></div>`) +
+        `<details class="card" id="baruT" ${S.tagihan.length ? '' : 'open'}><summary>Buat tagihan baru</summary><label for="pnT">Nama tagihan</label><input id="pnT" maxlength="30" placeholder="Kos, Listrik, dll"><label for="ptT">Total tagihan (Rp)</label>${amt('ptT', '1000000')}<label for="pwT">Pilih Dompet</label><select id="pwT">${opts(WAL[0])}</select><label for="pdT">Jatuh tempo</label><input id="pdT" type="date" min="${today()}"><label for="puT">Ulangi tiap berapa bulan (0 = sekali saja)</label>${amt('puT', '0', '', 0)}<button class="pri wide" data-a="buatT">Simpan tagihan</button></details>`;
       },
-
       Atur() {
-        return (
-          card("Profil", `<label for="nm">Nama panggilan</label><input id="nm" maxlength="24" value="${esc(S.nama)}"><button class="wide" data-a="nama">Simpan nama</button>`) +
-          card("Dana Darurat", `<p class="mut">Atur target dan saran potongan (tidak otomatis memotong saldo, hanya sebagai pengingat di Beranda).</p><label for="dp">Saran Potongan (%)</label><input id="dp" type="number" min="0" max="100" value="${S.daruratPct}"><label for="dt">Target Dana Darurat (Rp)</label>${amt("dt", "Target", "", S.daruratTarget)}<button class="wide" data-a="cfgDarurat">Simpan Pengaturan</button>`) +
-          card("Cek saldo asli", `<select id="cw" aria-label="Dompet">${opts(WAL[0])}</select>${amt("cn", "Uang yang beneran ada (Rp)")}<button class="wide" data-a="cek">Cocokkan</button>`) +
-          card("Peringatan boros", `<label for="lm">Batas pengeluaran per bulan (0 = tanpa batas)</label>${amt("lm", "0", "", S.limit)}<button class="wide" data-a="cfg">Simpan</button>`) +
-          card("Cadangan data", `<p class="mut">Simpan teksnya di tempat aman, misalnya chat ke diri sendiri.</p><button class="wide" data-a="salin">Salin cadangan</button><textarea id="bk" rows="3" aria-label="Isi cadangan" style="width:100%;margin-top:8px" readonly hidden></textarea><details><summary>Pulihkan dari cadangan</summary><p class="mut">Data yang sekarang akan diganti.</p>${pulih()}</details>`) +
-          card("Tentang", row("Aplikasi", "Rekap Uang") + row("Dibuat oleh", "rakitara")) +
-          card("Hapus data", `<p class="mut">Menghapus semua catatan, dompet, dan goal.</p><button class="wide" data-a="empty" style="color:var(--bad);border-color:var(--bad)">Hapus semua data</button>`)
-        );
+        return card('Profil', `<label for="nm">Nama panggilan</label><input id="nm" maxlength="24" value="${esc(S.nama)}"><button class="wide" data-a="nama">Simpan nama</button>`) +
+        card('Dana Darurat', `<p class="mut">Atur target dan saran potongan (tidak otomatis memotong saldo, hanya sebagai pengingat di Beranda).</p><label for="dp">Saran Potongan (%)</label><input id="dp" type="number" min="0" max="100" value="${S.daruratPct}"><label for="dt">Target Dana Darurat (Rp)</label>${amt('dt', 'Target', '', S.daruratTarget)}<button class="wide" data-a="cfgDarurat">Simpan Pengaturan</button>`) +
+        card('Cek saldo asli', `<select id="cw" aria-label="Dompet">${opts(WAL[0])}</select>${amt('cn', 'Uang yang beneran ada (Rp)')}<button class="wide" data-a="cek">Cocokkan</button>`) +
+        card('Peringatan boros', `<label for="lm">Batas pengeluaran per bulan (0 = tanpa batas)</label>${amt('lm', '0', '', S.limit)}<button class="wide" data-a="cfg">Simpan</button>`) +
+        card('Cadangan data', `<p class="mut">Simpan teksnya di tempat aman, misalnya chat ke diri sendiri.</p><button class="wide" data-a="salin">Salin cadangan</button><textarea id="bk" rows="3" aria-label="Isi cadangan" style="width:100%;margin-top:8px" readonly hidden></textarea><details><summary>Pulihkan dari cadangan</summary><p class="mut">Data yang sekarang akan diganti.</p>${pulih()}</details>`) +
+        card('Tentang', row('Aplikasi', 'Rekap Uang') + row('Dibuat oleh', 'rakitara')) +
+        card('Hapus data', `<p class="mut">Menghapus semua catatan, dompet, dan goal.</p><button class="wide" data-a="empty" style="color:var(--bad);border-color:var(--bad)">Hapus semua data</button>`);
       }
     };
 
+    // 10. FUNGSI RENDER UTAMA
     function draw() {
       WAL = S.wal;
       bersihkan();
       if (S.siap) save();
-
-      const t = S.siap ? tab : "Mulai";
-      const home = t === "Beranda";
-
-      $("view").innerHTML = V[t]();
-      $("title").textContent = !S.siap
-        ? "Selamat datang"
-        : home
-          ? salam() + (S.nama ? ", " + S.nama : "")
-          : t === "Tabungan"
-            ? "Goal"
-            : t === "Tagihan"
-              ? "Tagihan"
-              : t === "Dompet"
-                ? "Dompet"
-                : t;
-      $("date").textContent = !S.siap ? "" : home ? pesan() : tgl(today());
-      $("nav").innerHTML = ["Beranda", "Tagihan", "Catat", "Tabungan", "Dompet"]
-        .map((k) => `<button data-a="tab" data-t="${k}" class="${k === tab ? "sel" : ""} ${k === "Catat" ? "fab" : ""}">${icon(k)}<span>${k === "Tabungan" ? "Goal" : k}</span></button>`)
-        .join("");
-      $("gear").innerHTML = icon("Atur");
-      $("gear").hidden = $("nav").hidden = !S.siap;
+      const t = S.siap ? tab : 'Mulai', home = t === 'Beranda';
+      $('view').innerHTML = V[t]();
+      $('title').textContent = !S.siap ? 'Selamat datang' : home ? salam() + (S.nama ? ', ' + S.nama : '') : t === 'Tabungan' ? 'Goal' : t === 'Tagihan' ? 'Tagihan' : t === 'Dompet' ? 'Dompet' : t;
+      $('date').textContent = !S.siap ? '' : home ? pesan() : tgl(today());
+      $('nav').innerHTML = ['Beranda', 'Tagihan', 'Catat', 'Tabungan', 'Dompet'].map(k => `<button data-a="tab" data-t="${k}" class="${k === tab ? 'sel' : ''} ${k === 'Catat' ? 'fab' : ''}">${icon(k)}<span>${k === 'Tabungan' ? 'Goal' : k}</span></button>`).join('');
+      $('gear').innerHTML = icon('Atur');
+      $('gear').hidden = $('nav').hidden = !S.siap;
+      $('gear').className = 'link';
     }
 
-    const num = (id) => {
-      const e = $(id);
-      const v = angka(id);
-      if (!/\d/.test(e.value)) {
-        say("Isi angkanya dulu.");
-        e.focus();
-        return null;
-      }
-      return v;
+    // 11. FUNGSI PEMBANTU & VALIDASI
+    const num = id => { const e = $(id), v = angka(id); if (!/\d/.test(e.value)) { say('Isi angkanya dulu.'); e.focus(); return null; } return v; };
+    const pesan = () => {
+      const s = saran(), perlu = S.pos.reduce((t, p) => t + need(p).kurang, 0) + S.tagihan.reduce((t, p) => t + need(p).kurang, 0);
+      if (s.w.length) return s.w[0][1] + '. Cek detailnya di bawah.';
+      if (!S.tx.some(x => x.d === today())) return 'Belum ada catatan hari ini. Ada transaksi?';
+      if (perlu) return 'Jangan lupa sisihkan ' + rp(perlu) + ' buat Goal/Tagihan.';
+      return 'Catatan hari ini rapi. Mantap!';
     };
+    function preview() {
+      const t = angka('pt'), due = $('pd').value, r = angka('pr'), o = $('prev');
+      if (!(t > 0)) { o.textContent = 'Isi jumlah target dulu.'; return; }
+      if (r > 0) { const hari = Math.ceil(Math.ceil(t / r) * 7 / S.cfg.hari); o.textContent = hari > 3650 ? 'Setorannya kekecilan, lebih dari 10 tahun.' : 'Setor ' + rp(r) + ' per hari, tercapai sekitar ' + tglth(addDays(today(), hari)) + '.'; return; }
+      if (due > today()) { const q = rencana(t, 0, due); o.textContent = 'Setor ' + rp(q.h) + ' per hari, atau ' + rp(q.m) + ' per minggu.'; return; }
+      o.textContent = 'Isi tanggal atau kesanggupan setor.';
+    }
 
-    const stash = (p, n) => {
-      p.saved += n;
-      S.setor.push({ p: p.id, d: today(), n });
-    };
-
-    const push = (x) => S.tx.push({ id: S.next++, ...x });
-
-    let sure = false;
-
-    document.addEventListener("input", (e) => {
+    // 12. EVENT LISTENERS (INPUT & KLIK)
+    document.addEventListener('input', e => {
       if (e.target.dataset.money !== undefined) {
-        const d = e.target.value.replace(/\D/g, "").slice(0, 12);
-        e.target.value = d ? ribu(d) : "";
+        const d = e.target.value.replace(/\D/g, '').slice(0, 12);
+        e.target.value = d ? ribu(d) : '';
       }
-      if (["pt", "pd", "pr"].includes(e.target.id)) preview();
+      if (['pt', 'pd', 'pr'].includes(e.target.id)) preview();
     });
 
-    document.addEventListener("change", (e) => {
-      if (e.target.id === "pick" && e.target.value) {
-        day = e.target.value;
-        draw();
-      }
-      if (e.target.id === "month") {
-        month = e.target.value;
-        draw();
-      }
+    document.addEventListener('change', e => {
+      if (e.target.id === 'pick' && e.target.value) { day = e.target.value; draw(); }
+      if (e.target.id === 'month') { month = e.target.value; draw(); }
     });
 
-    document.addEventListener("click", (e) => {
-      const b = e.target.closest("button[data-a]");
+    document.addEventListener('click', e => {
+      const b = e.target.closest('button[data-a]');
       if (!b) return;
+      const a = b.dataset.a, p = S.pos.find(x => x.id === b.dataset.p), pT = S.tagihan.find(x => x.id === b.dataset.p);
+      let n; say('');
+      if (a !== 'empty') sure = false;
 
-      const a = b.dataset.a;
-      const p = S.pos.find((x) => x.id === b.dataset.p);
-      const pT = S.tagihan.find((x) => x.id === b.dataset.p);
-      let n;
-
-      say("");
-      if (a !== "empty") sure = false;
-
-      if (a === "tab") {
-        tab = b.dataset.t;
-        scrollTo(0, 0);
-      } else if (a === "new") {
-        kind = b.dataset.k;
-        tab = "Catat";
-        scrollTo(0, 0);
-      } else if (a === "kind") {
-        const keep = $("n") ? $("n").value : "";
-        kind = b.dataset.k;
-        draw();
-        if ($("n")) $("n").value = keep;
-        return;
-      } else if (a === "addw") {
-        const w = $("wn").value.trim();
-        if (!w) return say("Isi nama dompet.");
-        if (w === "__proto__" || WAL.some((x) => x.toLowerCase() === w.toLowerCase())) {
-          return say("Nama itu tidak bisa dipakai.");
-        }
-        n = num("ws");
-        if (n === null) return;
-        S.awal[w] = 0;
-        S.awal[w] = n - saldo(w);
-        S.wal.push(w);
-        say("Dompet " + w + " ditambahkan.");
-      } else if (a === "hapusw") {
-        const w = WAL[+b.dataset.i];
-        if (saldo(w)) return say("Pindahkan saldonya dulu sampai Rp0.");
-        S.wal.splice(+b.dataset.i, 1);
-        say("Dompet dihapus.");
-      } else if (a === "simpan") {
-        n = num("n");
-        if (n === null) return;
-        if (!n) return say("Jumlah harus lebih dari 0.");
-        const w = $("w").value;
-        const d = $("d").value || today();
-        const note = $("note").value.trim();
-        if (d > today() || d < $("d").min) return say("Tanggal di luar 3 bulan yang disimpan.");
-        if ((kind === "keluar" || kind === "pindah") && n > saldo(w)) {
-          return say("Saldo dompet " + w + " nggak cukup.");
-        }
-        if (kind === "pindah") {
-          const to = $("to").value;
-          if (to === w) return say("Dompet asal dan tujuan sama.");
-          push({ d, c: "Pindah saldo", n, g: "pindah", w, to, note });
-        } else {
-          const c = $("ket").value.trim();
-          if (!c) return say(kind === "masuk" ? "Isi dari mana uangnya." : "Isi uangnya untuk apa.");
-          push({ d, c, n, g: kind === "masuk" ? "masuk" : "bebas", w, note });
-        }
-        const s = saran();
-        say(kind === "keluar" && s.w.length ? "Tersimpan. Awas: " + s.w[0][1] + "." : "Tersimpan: " + rp(n));
-        tab = "Beranda";
-      } else if (a === "del") {
-        const x = S.tx.find((item) => item.id === +b.dataset.i);
-        if (x.p) {
-          const q = S.pos.find((item) => item.id === x.p);
-          if (q) q.saved += x.n;
-        }
-        S.tx = S.tx.filter((y) => y !== x);
-        say("Catatan dihapus.");
-      } else if (a === "inD" || a === "outD") {
-        const isIn = a === "inD";
-        const rec = Math.round(saran().masuk * (S.daruratPct / 100));
-        const defaultVal = isIn && rec > 0 ? rec : "";
-        openModal(
-          isIn ? "Isi Dana Darurat" : "Tarik Dana Darurat",
-          isIn ? `Saran: ${rp(rec)} (${S.daruratPct}%)` : `Maksimal: ${rp(S.darurat)}`,
-          defaultVal,
-          (val) => {
-            const amount = Number(val.replace(/\D/g, ""));
-            if (!amount) return say("Nominal tidak valid.");
-            if (isIn) {
-              if (amount > danaBersih()) return say("Saldo bersih nggak cukup.");
-              S.darurat += amount;
-              say("Dana darurat ditambah " + rp(amount));
-            } else {
-              if (amount > S.darurat) return say("Melebihi dana darurat.");
-              S.darurat -= amount;
-              say("Dana darurat ditarik " + rp(amount));
-            }
-            draw();
-          }
-        );
-        return;
-      } else if (a === "in" || a === "out") {
-        n = $("a-" + p.id) ? angka("a-" + p.id) : 0;
-        if (!n && b.dataset.n) n = Number(b.dataset.n);
-        if (!n) return;
-        if (a === "in" && n > danaBersih()) return say("Saldo bersih nggak cukup buat nyisihin.");
-        if (a === "out" && n > p.saved) return say("Melebihi isi pos.");
-        stash(p, a === "in" ? n : -n);
-        say(a === "in" ? "Disetor." : "Diambil.");
-      } else if (a === "bayar") {
-        n = num("a-" + p.id);
-        if (!n) return;
-        const w = $("w-" + p.id).value;
-        if (n > saldo(w)) return say("Saldo dompet " + w + " nggak cukup.");
-        const dari = Math.min(n, p.saved);
-        if (dari) {
-          push({ d: today(), c: p.nama, n: dari, g: "pos", w, p: p.id });
-          p.saved -= dari;
-        }
-        if (n > dari) push({ d: today(), c: p.nama, n: n - dari, g: "operasional", w, note: "di luar tabungan" });
-        if (p.ulang) p.due = addMonths(today(), p.ulang);
-        say("Dibayar " + rp(n) + (p.ulang ? ". Berikutnya " + tgl(p.due) : ""));
-      } else if (a === "ubah") {
-        n = num("t-" + p.id);
-        if (!n || !$("d-" + p.id).value) return say("Isi target dan jadwal.");
-        p.target = n;
-        p.due = $("d-" + p.id).value;
-        p.w = $("w-" + p.id).value;
-        say("Pos diubah.");
-      } else if (a === "baru") {
-        n = num("pt");
-        if (n === null) return;
-        const nama = $("pn").value.trim();
-        const r = angka("pr");
-        let due = $("pd").value;
-        if (!n || !nama) return say("Isi nama dan jumlah goal.");
-        if (r > 0) {
-          const hari = Math.ceil((Math.ceil(n / r) * 7) / S.cfg.hari);
-          if (hari > 3650) return say("Setorannya kekecilan.");
-          due = addDays(today(), hari);
-        }
-        if (!due || due <= today()) return say("Isi tanggal atau kesanggupan setor.");
-        S.pos.push({ id: "p" + S.next++, nama, target: n, due, ulang: 0, saved: 0, w: $("pw").value });
-        say("Goal " + nama + " disimpan.");
-      } else if (a === "hapusp") {
-        S.pos = S.pos.filter((x) => x !== p);
-        S.setor = S.setor.filter((x) => x.p !== p.id);
-        say("Goal dihapus.");
-      } else if (a === "buat") {
-        tab = "Tabungan";
-        draw();
-        $("baru").open = true;
-        $("baru").scrollIntoView();
-        return;
-      } else if (a === "inT" || a === "outT") {
-        n = $("a-" + pT.id) ? angka("a-" + pT.id) : 0;
-        if (!n && b.dataset.n) n = Number(b.dataset.n);
-        if (!n) return;
-        if (a === "inT" && n > danaBersih()) return say("Saldo bersih nggak cukup buat nyisihin.");
-        if (a === "outT" && n > pT.saved) return say("Melebihi isi pos.");
-        stash(pT, a === "inT" ? n : -n);
-        say(a === "inT" ? "Disetor." : "Diambil.");
-      } else if (a === "bayarT") {
-        n = num("a-" + pT.id);
-        if (!n) return;
-        const w = $("w-" + pT.id).value;
-        if (n > saldo(w)) return say("Saldo dompet " + w + " nggak cukup.");
-        const dari = Math.min(n, pT.saved);
-        if (dari) {
-          push({ d: today(), c: pT.nama, n: dari, g: "pos", w, p: pT.id });
-          pT.saved -= dari;
-        }
-        if (n > dari) push({ d: today(), c: pT.nama, n: n - dari, g: "operasional", w, note: "di luar tabungan" });
-        if (pT.ulang) pT.due = addMonths(today(), pT.ulang);
-        say("Dibayar " + rp(n) + (pT.ulang ? ". Berikutnya " + tgl(pT.due) : ""));
-      } else if (a === "ubahT") {
-        n = num("t-" + pT.id);
-        if (!n || !$("d-" + pT.id).value) return say("Isi target dan jadwal.");
-        pT.target = n;
-        pT.due = $("d-" + pT.id).value;
-        pT.w = $("w-" + pT.id).value;
-        say("Tagihan diubah.");
-      } else if (a === "buatT") {
-        n = num("ptT");
-        if (n === null) return;
-        const nama = $("pnT").value.trim();
-        const due = $("pdT").value;
-        if (!n || !nama) return say("Isi nama dan jumlah tagihan.");
-        if (!due || due < today()) return say("Isi tanggal jatuh tempo.");
-        S.tagihan.push({ id: "t" + S.next++, nama, target: n, due, ulang: Math.max(0, angka("puT")), saved: 0, w: $("pwT").value });
-        say("Tagihan " + nama + " disimpan.");
-      } else if (a === "hapusT") {
-        S.tagihan = S.tagihan.filter((x) => x !== pT);
-        S.setor = S.setor.filter((x) => x.p !== pT.id);
-        say("Tagihan dihapus.");
-      } else if (a === "buattagihan") {
-        tab = "Tagihan";
-        draw();
-        $("baruT").open = true;
-        $("baruT").scrollIntoView();
-        return;
-      } else if (a === "nama") {
-        S.nama = $("nm").value.trim();
-        say("Nama disimpan.");
-      } else if (a === "cfgDarurat") {
-        const d = Number($("dp").value);
-        const t = angka("dt");
-        if (isNaN(d) || d < 0 || d > 100) return say("Persentase 0-100.");
-        S.daruratPct = d;
-        S.daruratTarget = t;
-        say("Pengaturan dana darurat disimpan.");
-      } else if (a === "tarikDarurat") {
-        const w = WAL[0];
-        if (S.darurat <= 0) return say("Dana darurat kosong.");
-        push({ d: today(), c: "Tarik Dana Darurat", n: S.darurat, g: "masuk", w, note: "Buka dana darurat" });
-        say("Dana darurat " + rp(S.darurat) + " ditarik ke " + w);
-        S.darurat = 0;
-      } else if (a === "day") {
-        const d = addDays(day, +b.dataset.n);
-        if (d <= today()) day = d;
-      } else if (a === "open") {
-        day = b.dataset.d;
-        tab = "Harian";
-        scrollTo(0, 0);
-      } else if (a === "cek") {
-        n = num("cn");
-        if (n === null) return;
-        const w = $("cw").value;
-        const d = n - saldo(w);
-        if (d) push({ d: today(), c: "Tidak tercatat", n: Math.abs(d), g: d > 0 ? "masuk" : "bebas", w });
-        say(d ? "Selisih " + rp(d) + " dicatat sebagai Tidak tercatat." : "Pas, nggak ada selisih.");
-      } else if (a === "cfg") {
-        const l = num("lm");
-        if (l === null) return;
-        S.limit = l;
-        say("Tersimpan.");
-      } else if (a === "salin") {
-        const t = $("bk");
-        t.hidden = false;
-        t.value = JSON.stringify(S);
-        const manual = () => {
-          t.select();
-          say("Salin manual teks di kotak.");
-        };
-        navigator.clipboard ? navigator.clipboard.writeText(t.value).then(() => say("Cadangan disalin."), manual) : manual();
-        return;
-      } else if (a === "empty") {
-        if (!sure) {
-          sure = true;
-          return say("Pencet sekali lagi untuk menghapus semua.");
-        }
-        sure = false;
-        S = kosong();
-        try {
-          localStorage.removeItem(KEY);
-        } catch (e) {}
-        tab = "Beranda";
-        day = today();
-        say("Semua data dihapus.");
-      } else if (a === "mulai") {
-        const nama = $("on").value.trim();
-        if (!nama) return say("Isi nama panggilan dulu.");
-        S.nama = nama;
-        S.awal.Cash = angka("os");
-        S.limit = angka("ol");
-        S.siap = true;
-        tab = "Beranda";
-        say("Siap. Yuk mulai catat.");
-      } else if (a === "pulih") {
-        let d;
-        try {
-          d = JSON.parse($("rs").value);
-        } catch (e) {}
-        let ok = false;
-        try {
-          ok = sah(d);
-        } catch (e) {}
-        if (!ok) return say("Teks cadangan tidak valid. Tempel seluruh isinya.");
-        S = d;
-        S.siap = true;
-        S.demo = false;
-        S.nama = String(S.nama || "");
-        S.limit = Number(S.limit) || 0;
-        S.cfg = { hari: 7 };
-        S.tagihan ??= [];
-        S.daruratPct ??= 10;
-        S.darurat ??= 0;
-        S.daruratTarget ??= 0;
-        tab = "Beranda";
-        say("Data dipulihkan.");
+      if (a === 'tab') { tab = b.dataset.t; scrollTo(0, 0); }
+      else if (a === 'new') { kind = b.dataset.k; tab = 'Catat'; scrollTo(0, 0); }
+      else if (a === 'kind') { const keep = $('n') ? $('n').value : ''; kind = b.dataset.k; draw(); if ($('n')) $('n').value = keep; return; }
+      else if (a === 'addw') {
+        const w = $('wn').value.trim();
+        if (!w) return say('Isi nama dompet.');
+        if (w === '__proto__' || WAL.some(x => x.toLowerCase() === w.toLowerCase())) return say('Nama itu tidak bisa dipakai.');
+        n = num('ws'); if (n === null) return;
+        S.awal[w] = 0; S.awal[w] = n - saldo(w); S.wal.push(w); say('Dompet ' + w + ' ditambahkan.');
       }
-
+      else if (a === 'hapusw') { const w = WAL[+b.dataset.i]; if (saldo(w)) return say('Pindahkan saldonya dulu sampai Rp0.'); S.wal.splice(+b.dataset.i, 1); say('Dompet dihapus.'); }
+      else if (a === 'simpan') {
+        n = num('n'); if (n === null) return; if (!n) return say('Jumlah harus lebih dari 0.');
+        const w = $('w').value, d = $('d').value || today(), note = $('note').value.trim();
+        if (d > today() || d < $('d').min) return say('Tanggal di luar 3 bulan yang disimpan.');
+        if (kind === 'keluar' || kind === 'pindah') {
+          if (kind === 'keluar' && n > saldo(w)) return say('Saldo dompet ' + w + ' nggak cukup.');
+          if (kind === 'pindah' && n > saldo(w)) return say('Saldo dompet ' + w + ' nggak cukup buat dipindah.');
+        }
+        if (kind === 'pindah') { const to = $('to').value; if (to === w) return say('Dompet asal dan tujuan sama.'); push({ d, c: 'Pindah saldo', n, g: 'pindah', w, to, note }); }
+        else { const c = $('ket').value.trim(); if (!c) return say(kind === 'masuk' ? 'Isi dari mana uangnya.' : 'Isi uangnya untuk apa.'); push({ d, c, n, g: kind === 'masuk' ? 'masuk' : 'bebas', w, note }); }
+        const s = saran(); say(kind === 'keluar' && s.w.length ? 'Tersimpan. Awas: ' + s.w[0][1] + '.' : 'Tersimpan: ' + rp(n));
+        tab = 'Beranda';
+      }
+      else if (a === 'del') { const x = S.tx.find(x => x.id === +b.dataset.i); if (x.p) { const q = S.pos.find(q => q.id === x.p); if (q) q.saved += x.n; } S.tx = S.tx.filter(y => y !== x); say('Catatan dihapus.'); }
+      else if (a === 'inD' || a === 'outD') {
+        const isIn = a === 'inD';
+        const rec = Math.round(saran().masuk * (S.daruratPct / 100));
+        const defaultVal = (isIn && rec > 0) ? rec : '';
+        openModal(isIn ? 'Isi Dana Darurat' : 'Tarik Dana Darurat', isIn ? `Saran: ${rp(rec)} (${S.daruratPct}%)` : `Maksimal: ${rp(S.darurat)}`, defaultVal, (val) => {
+          const n = Number(val.replace(/\D/g, ''));
+          if (!n) return say('Nominal tidak valid.');
+          if (isIn) {
+            if (n > danaBersih()) return say('Saldo bersih nggak cukup.');
+            S.darurat += n; say('Dana darurat ditambah ' + rp(n));
+          } else {
+            if (n > S.darurat) return say('Melebihi dana darurat.');
+            S.darurat -= n; say('Dana darurat ditarik ' + rp(n));
+          }
+          draw();
+        });
+        return;
+      }
+      else if (a === 'in' || a === 'out') { n = angka('a-' + p.id); if (!n && a !== 'in' && b.dataset.n) n = Number(b.dataset.n); if (!n) return; if (a === 'in' && n > danaBersih()) return say('Saldo bersih nggak cukup buat nyisihin.'); if (a === 'out' && n > p.saved) return say('Melebihi isi pos.'); stash(p, a === 'in' ? n : -n); say(a === 'in' ? 'Disetor.' : 'Diambil.'); }
+      else if (a === 'bayar') {
+        n = num('a-' + p.id); if (!n) return;
+        const w = $('w-' + p.id).value; if (n > saldo(w)) return say('Saldo dompet ' + w + ' nggak cukup.');
+        const dari = Math.min(n, p.saved);
+        if (dari) { push({ d: today(), c: p.nama, n: dari, g: 'pos', w, p: p.id }); p.saved -= dari; }
+        if (n > dari) push({ d: today(), c: p.nama, n: n - dari, g: 'operasional', w, note: 'di luar tabungan' });
+        if (p.ulang) p.due = addMonths(today(), p.ulang); say('Dibayar ' + rp(n) + (p.ulang ? '. Berikutnya ' + tgl(p.due) : ''));
+      }
+      else if (a === 'ubah') { n = num('t-' + p.id); if (!n || !$('d-' + p.id).value) return say('Isi target dan jadwal.'); p.target = n; p.due = $('d-' + p.id).value; p.w = $('w-' + p.id).value; say('Pos diubah.'); }
+      else if (a === 'baru') {
+        n = num('pt'); if (n === null) return;
+        const nama = $('pn').value.trim(), r = angka('pr'); let due = $('pd').value;
+        if (!n || !nama) return say('Isi nama dan jumlah goal.');
+        if (r > 0) { const hari = Math.ceil(Math.ceil(n / r) * 7 / S.cfg.hari); if (hari > 3650) return say('Setorannya kekecilan.'); due = addDays(today(), hari); }
+        if (!due || due <= today()) return say('Isi tanggal atau kesanggupan setor.');
+        S.pos.push({ id: 'p' + S.next++, nama, target: n, due, ulang: 0, saved: 0, w: $('pw').value }); say('Goal ' + nama + ' disimpan.');
+      }
+      else if (a === 'hapusp') { S.pos = S.pos.filter(x => x !== p); S.setor = S.setor.filter(x => x.p !== p.id); say('Goal dihapus.'); }
+      else if (a === 'buat') { tab = 'Tabungan'; draw(); $('baru').open = true; $('baru').scrollIntoView(); return; }
+      else if (a === 'inT' || a === 'outT') { n = angka('a-' + pT.id); if (!n && a !== 'inT' && b.dataset.n) n = Number(b.dataset.n); if (!n) return; if (a === 'inT' && n > danaBersih()) return say('Saldo bersih nggak cukup buat nyisihin.'); if (a === 'outT' && n > pT.saved) return say('Melebihi isi pos.'); stash(pT, a === 'inT' ? n : -n); say(a === 'inT' ? 'Disetor.' : 'Diambil.'); }
+      else if (a === 'bayarT') {
+        n = num('a-' + pT.id); if (!n) return;
+        const w = $('w-' + pT.id).value; if (n > saldo(w)) return say('Saldo dompet ' + w + ' nggak cukup.');
+        const dari = Math.min(n, pT.saved);
+        if (dari) { push({ d: today(), c: pT.nama, n: dari, g: 'pos', w, p: pT.id }); pT.saved -= dari; }
+        if (n > dari) push({ d: today(), c: pT.nama, n: n - dari, g: 'operasional', w, note: 'di luar tabungan' });
+        if (pT.ulang) pT.due = addMonths(today(), pT.ulang); say('Dibayar ' + rp(n) + (pT.ulang ? '. Berikutnya ' + tgl(pT.due) : ''));
+      }
+      else if (a === 'ubahT') { n = num('t-' + pT.id); if (!n || !$('d-' + pT.id).value) return say('Isi target dan jadwal.'); pT.target = n; pT.due = $('d-' + pT.id).value; pT.w = $('w-' + pT.id).value; say('Tagihan diubah.'); }
+      else if (a === 'buatT') {
+        n = num('ptT'); if (n === null) return;
+        const nama = $('pnT').value.trim(); let due = $('pdT').value;
+        if (!n || !nama) return say('Isi nama dan jumlah tagihan.');
+        if (!due || due < today()) return say('Isi tanggal jatuh tempo.');
+        S.tagihan.push({ id: 't' + S.next++, nama, target: n, due, ulang: Math.max(0, angka('puT')), saved: 0, w: $('pwT').value }); say('Tagihan ' + nama + ' disimpan.');
+      }
+      else if (a === 'hapusT') { S.tagihan = S.tagihan.filter(x => x !== pT); S.setor = S.setor.filter(x => x.p !== pT.id); say('Tagihan dihapus.'); }
+      else if (a === 'buattagihan') { tab = 'Tagihan'; draw(); $('baruT').open = true; $('baruT').scrollIntoView(); return; }
+      else if (a === 'nama') { S.nama = $('nm').value.trim(); say('Nama disimpan.'); }
+      else if (a === 'cfgDarurat') { const d = Number($('dp').value), t = angka('dt'); if (isNaN(d) || d < 0 || d > 100) return say('Persentase 0-100.'); S.daruratPct = d; S.daruratTarget = t; say('Pengaturan dana darurat disimpan.'); }
+      else if (a === 'tarikDarurat') { const w = WAL[0]; if (S.darurat <= 0) return say('Dana darurat kosong.'); push({ d: today(), c: 'Tarik Dana Darurat', n: S.darurat, g: 'masuk', w, note: 'Buka dana darurat' }); say('Dana darurat ' + rp(S.darurat) + ' ditarik ke ' + w); S.darurat = 0; }
+      else if (a === 'day') { const d = addDays(day, +b.dataset.n); if (d <= today()) day = d; }
+      else if (a === 'open') { day = b.dataset.d; tab = 'Harian'; scrollTo(0, 0); }
+      else if (a === 'cek') {
+        n = num('cn'); if (n === null) return;
+        const w = $('cw').value, d = n - saldo(w);
+        if (d) push({ d: today(), c: 'Tidak tercatat', n: Math.abs(d), g: d > 0 ? 'masuk' : 'bebas', w });
+        say(d ? 'Selisih ' + rp(d) + ' dicatat sebagai Tidak tercatat.' : 'Pas, nggak ada selisih.');
+      }
+      else if (a === 'cfg') { const l = num('lm'); if (l === null) return; S.limit = l; say('Tersimpan.'); }
+      else if (a === 'salin') {
+        const t = $('bk'); t.hidden = false; t.value = JSON.stringify(S);
+        const manual = () => { t.select(); say('Salin manual teks di kotak.'); };
+        navigator.clipboard ? navigator.clipboard.writeText(t.value).then(() => say('Cadangan disalin.'), manual) : manual();
+        return;
+      }
+      else if (a === 'empty') { if (!sure) { sure = true; return say('Pencet sekali lagi untuk menghapus semua.'); } sure = false; S = kosong(); try { localStorage.removeItem(KEY); } catch (e) {} tab = 'Beranda'; day = today(); say('Semua data dihapus.'); }
+      else if (a === 'mulai') { const nama = $('on').value.trim(); if (!nama) return say('Isi nama panggilan dulu.'); S.nama = nama; S.awal.Cash = angka('os'); S.limit = angka('ol'); S.siap = true; tab = 'Beranda'; say('Siap. Yuk mulai catat.'); }
+      else if (a === 'pulih') {
+        let d; try { d = JSON.parse($('rs').value); } catch (e) {}
+        let ok = false; try { ok = sah(d); } catch (e) {}
+        if (!ok) return say('Teks cadangan tidak valid. Tempel seluruh isinya.');
+        S = d; S.siap = true; S.demo = false; S.nama = String(S.nama || ''); S.limit = Number(S.limit) || 0; S.cfg = { hari: 7 }; S.tagihan ??= []; S.daruratPct ??= 10; S.darurat ??= 0; S.daruratTarget ??= 0; tab = 'Beranda'; say('Data dipulihkan.');
+      }
       draw();
     });
 
+    // 13. INISIALISASI APLIKASI
+    function sah(d) {
+      const tg = s => /^\d{4}-\d\d-\d\d$/.test(s), n = v => Number.isFinite(v), id = s => /^[\w-]+$/.test(s);
+      return !!d && Array.isArray(d.wal) && d.wal.length > 0 && d.wal.every(w => typeof w === 'string' && w !== '__proto__' && n(d.awal?.[w])) && Array.isArray(d.tx) && d.tx.every(x => n(x.id) && n(x.n) && tg(x.d) && typeof x.c === 'string') && Array.isArray(d.pos) && d.pos.every(p => id(p.id) && typeof p.nama === 'string' && n(p.target) && p.target > 0 && n(p.saved) && n(p.ulang) && tg(p.due)) && Array.isArray(d.setor) && typeof d.arsip === 'object' && Object.entries(d.arsip).every(([k, v]) => /^\d{4}-\d\d$/.test(k) && n(v.masuk) && n(v.keluar)) && n(d.next);
+    }
+
+    try { S = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
+    if (S) {
+      S.siap ??= true; S.demo ??= true; S.nama ??= ''; S.limit ??= 0; S.tagihan ??= []; S.daruratPct ??= 10; S.darurat ??= 0; S.daruratTarget ??= 0;
+    } else {
+      S = kosong();
+    }
+    WAL = S.wal;
+
     draw();
+
   </script>
 </body>
 </html>
