@@ -121,6 +121,36 @@
       margin: 0 0 8px;
     }
 
+    .h-title {
+      display: flex;
+      align-items: center;
+    }
+
+    .logo-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, var(--acc), #4C66FF);
+      color: #fff;
+      flex: none;
+      margin-right: 8px;
+      vertical-align: middle;
+      box-shadow: 0 2px 6px rgba(36, 81, 214, 0.3);
+    }
+
+    .logo-icon svg {
+      width: 16px;
+      height: 16px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
     #title {
       overflow-wrap: anywhere;
       line-height: 1.3;
@@ -956,9 +986,17 @@
 
   <main>
     <header>
-      <div>
-        <h1 id="title">Rekap Keuangan</h1>
-        <span id="date"></span>
+      <div class="h-title">
+        <span class="logo-icon">
+          <svg viewBox="0 0 24 24">
+            <path d="M4 6h16v12H4zM16 12h2" />
+            <circle cx="16" cy="12" r="2" />
+          </svg>
+        </span>
+        <div>
+          <h1 id="title">Rekap Uang</h1>
+          <span id="date"></span>
+        </div>
       </div>
       <button id="gear" data-a="tab" data-t="Atur" aria-label="Pengaturan"></button>
     </header>
@@ -969,7 +1007,7 @@
   <nav id="nav"></nav>
 
   <script>
-    const KEY = "rekap-v2";
+    const KEY = "rekap-v3";
 
     const iso = (d) =>
       d.getFullYear() +
@@ -1221,10 +1259,10 @@
     }
 
     const progres = (x) =>
-      `<div class="goal"><div class="head"><span class="gname">${esc(x.nama)} <small class="mut">(${esc(x.w || "Cash")})</small></span><b>${Math.min(100, Math.floor((x.saved / x.target) * 100))}%</b></div><div class="bar"><i style="width:${Math.min(100, (x.saved / x.target) * 100)}%"></i></div><div class="head mut"><span>${rp(x.saved)} dari ${rp(x.target)}</span><span>${x.saved >= x.target ? "Tercapai" : rp(need(x).harian) + "/hari"}</span></div></div>`;
+      `<div class="goal"><div class="head"><span class="gname">${esc(x.nama)} <small class="mut">(${esc(x.w || "Cash")})</small></span><b>${Math.min(100, Math.floor((x.saved / x.target) * 100))}%</b></div><div class="bar"><i style="width:${Math.min(100, (x.saved / x.target) * 100)}%"></i></div><div class="head mut"><span>${rp(x.saved)} dari ${rp(x.target)}</span><span>${x.saved >= x.target ? "Tercapai" : rp(need(x).harian) + "/hari"}</span></div>${x.saved < x.target ? `<button class="pri wide" style="margin-top:8px;padding:8px;font-size:12px" data-a="in" data-p="${x.id}" data-n="${need(x).kurang}">Sisihkan ${rp(need(x).kurang)} hari ini</button>` : ""}</div>`;
 
     const progresT = (x) =>
-      `<div class="goal"><div class="head"><span class="gname">${esc(x.nama)} <small class="mut">(${esc(x.w || "Cash")})</small></span><b>${Math.min(100, Math.floor((x.saved / x.target) * 100))}%</b></div><div class="bar"><i style="width:${Math.min(100, (x.saved / x.target) * 100)}%"></i></div><div class="head mut"><span>${rp(x.saved)} dari ${rp(x.target)}</span><span>${x.saved >= x.target ? "Lunas" : rp(need(x).harian) + "/hari"}</span></div></div>`;
+      `<div class="goal"><div class="head"><span class="gname">${esc(x.nama)} <small class="mut">(${esc(x.w || "Cash")})</small></span><b>${Math.min(100, Math.floor((x.saved / x.target) * 100))}%</b></div><div class="bar"><i style="width:${Math.min(100, (x.saved / x.target) * 100)}%"></i></div><div class="head mut"><span>${rp(x.saved)} dari ${rp(x.target)}</span><span>${x.saved >= x.target ? "Lunas" : rp(need(x).harian) + "/hari"}</span></div>${x.saved < x.target ? `<button class="pri wide" style="margin-top:8px;padding:8px;font-size:12px" data-a="inT" data-p="${x.id}" data-n="${need(x).kurang}">Sisihkan ${rp(need(x).kurang)} hari ini</button>` : ""}</div>`;
 
     function streak() {
       if (!S.tx.length) return 0;
@@ -1261,7 +1299,8 @@
       Tabungan: '<path d="M5 21V4h12l-2 4 2 4H5"/>',
       Catat: '<path d="M12 5v14M5 12h14"/>',
       Atur: '<path d="M4 7h10M18 7h2M4 17h2M10 17h10M14 4v6M6 14v6"/>',
-      Tagihan: '<path d="M4 4h16v16H4zM8 8h8M8 12h8M8 16h5"/>'
+      Tagihan: '<path d="M4 4h16v16H4zM8 8h8M8 12h8M8 16h5"/>',
+      Dompet: '<path d="M4 6h16v12H4zM16 12h2"/><circle cx="16" cy="12" r="2"/>'
     };
 
     const icon = (k) => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${ICON[k] || ICON.Catat}</svg>`;
@@ -1315,9 +1354,6 @@
       Beranda() {
         const s = saran();
         const keluar = sum(S.tx.filter((x) => isOut(x) && x.d.startsWith(today().slice(0, 7))));
-        const perlu =
-          S.pos.reduce((t, p) => t + need(p).kurang, 0) +
-          S.tagihan.reduce((t, p) => t + need(p).kurang, 0);
         const last = [...S.tx].sort((a, b) => b.d.localeCompare(a.d) || b.id - a.id).slice(0, 4);
         const ingat =
           S.pos
@@ -1342,9 +1378,8 @@
           ${S.limit > 0 ? card("", `<div class="head"><h2>Batas bulan ini</h2><button class="link" data-a="tab" data-t="Atur">Ubah</button></div><div class="bar thick ${s.bulan > S.limit ? "over" : ""}"><i style="width:${Math.min(100, (s.bulan / S.limit) * 100)}%"></i></div><div class="head mut"><span>Terpakai ${rp(s.bulan)}</span><span>dari ${rp(S.limit)}</span></div>`) : ""}
           ${S.daruratPct > 0 ? card("", `<div class="head"><h2>Dana Darurat (${S.daruratPct}%)</h2></div><div class="amount"><strong>${rp(S.darurat)}</strong></div><p class="mut" style="font-size:11px">Otomatis dipotong dari pemasukan</p>`) : ""}
           ${card("", `<div class="head"><h2>Tagihan</h2><button class="link" data-a="tab" data-t="Tagihan">Lihat semua</button></div>${S.tagihan.map(progresT).join("") || '<p class="mut">Belum ada tagihan.</p>'}<button class="wide" data-a="buattagihan">Buat tagihan baru</button>`)}
-          ${card("", `<div class="head"><h2>Goal</h2><button class="link" data-a="tab" data-t="Tabungan">Lihat semua</button></div>${S.pos.map(progres).join("") || '<p class="mut">Belum ada goal.</p>'}${perlu ? `<button class="pri wide" data-a="semua">Sisihkan ${rp(perlu)} hari ini</button>` : ""}<button class="wide" data-a="buat">Buat goal baru</button>`)}
+          ${card("", `<div class="head"><h2>Goal</h2><button class="link" data-a="tab" data-t="Tabungan">Lihat semua</button></div>${S.pos.map(progres).join("") || '<p class="mut">Belum ada goal.</p>'}<button class="wide" data-a="buat">Buat goal baru</button>`)}
           ${ingat ? card("Segera jatuh tempo", ingat) : ""}
-          ${card("", `<div class="head"><h2>Dompet</h2><button class="link" data-a="tab" data-t="Dompet">Kelola</button></div>${WAL.map((w) => row(esc(w), rp(saldo(w)))).join("")}`)}
           ${card("", `<div class="head"><h2>Transaksi terakhir</h2><button class="link" data-a="tab" data-t="Harian">Lihat</button></div>${last.map((x) => `<div class="row tx"><span class="dotic ${x.g === "masuk" ? "masuk" : x.g === "pindah" ? "pindah" : "keluar"}">${icon(x.g === "masuk" ? "Lain masuk" : x.g === "pindah" ? "Pindah" : "Catat")}</span><span class="tname">${esc(x.c)}<small>${tgl(x.d)}</small></span><b class="${x.g === "masuk" ? "good" : ""}">${x.g === "masuk" ? "+" : x.g === "pindah" ? "" : "-"}${rp(x.n)}</b></div>`).join("") || '<p class="mut">Belum ada transaksi.</p>'}`)}
           <p class="credit">Dibuat oleh <b>rakitara</b></p>`;
       },
@@ -1375,13 +1410,11 @@
 
       Dompet() {
         return (
+          card("Ringkasan Dompet", WAL.map((w) => row(esc(w), rp(saldo(w)))).join("")) +
           card(
-            "Dompet saya",
-            WAL.map((w, i) => `<div class="row"><span>${esc(w)}</span><span><b>${rp(saldo(w))}</b>${i ? ` <button class="link" data-a="hapusw" data-i="${i}">Hapus</button>` : ""}</span></div>`).join("")
-          ) +
-          card(
-            "Tambah dompet",
-            `<label for="wn">Nama dompet</label><input id="wn" maxlength="24" placeholder="Contoh: BCA, SeaBank, ShopeePay"><label for="ws">Saldo sekarang</label>${amt("ws", "0")}<button class="pri wide" data-a="addw">Tambah dompet</button>`
+            "Kelola Dompet",
+            WAL.map((w, i) => `<div class="row"><span>${esc(w)}</span><span><b>${rp(saldo(w))}</b>${i ? ` <button class="link" data-a="hapusw" data-i="${i}">Hapus</button>` : ""}</span></div>`).join("") +
+              `<label for="wn">Nama dompet</label><input id="wn" maxlength="24" placeholder="Contoh: BCA, SeaBank, ShopeePay"><label for="ws">Saldo sekarang</label>${amt("ws", "0")}<button class="pri wide" data-a="addw">Tambah dompet</button>`
           )
         );
       },
@@ -1510,7 +1543,7 @@
           card("Cek saldo asli", `<select id="cw" aria-label="Dompet">${opts(WAL[0])}</select>${amt("cn", "Uang yang beneran ada (Rp)")}<button data-a="cek">Cocokkan</button>`) +
           card("Peringatan boros", `<label for="lm">Batas pengeluaran per bulan (0 = tanpa batas)</label>${amt("lm", "0", "", S.limit)}<button data-a="cfg">Simpan</button>`) +
           card("Cadangan data", `<p class="mut">Simpan teksnya di tempat aman, misalnya chat ke diri sendiri.</p><button class="wide" data-a="salin">Salin cadangan</button><textarea id="bk" rows="3" aria-label="Isi cadangan" style="width:100%;margin-top:8px" readonly hidden></textarea><details><summary>Pulihkan dari cadangan</summary><p class="mut">Data yang sekarang akan diganti.</p>${pulih()}</details>`) +
-          card("Tentang", row("Aplikasi", "Rekap Keuangan") + row("Dibuat oleh", "rakitara")) +
+          card("Tentang", row("Aplikasi", "Rekap Uang") + row("Dibuat oleh", "rakitara")) +
           card("Hapus data", `<p class="mut">Menghapus semua catatan, dompet, dan goal.</p><button class="wide hapus" data-a="empty">Hapus semua data</button>`)
         );
       }
@@ -1533,9 +1566,11 @@
             ? "Goal"
             : t === "Tagihan"
               ? "Tagihan"
-              : t;
+              : t === "Dompet"
+                ? "Dompet"
+                : t;
       $("date").textContent = !S.siap ? "" : home ? pesan() : tgl(today());
-      $("nav").innerHTML = ["Beranda", "Tagihan", "Catat", "Bulan", "Tabungan"]
+      $("nav").innerHTML = ["Beranda", "Tagihan", "Catat", "Bulan", "Dompet"]
         .map((k) => `<button data-a="tab" data-t="${k}" class="${k === tab ? "sel" : ""} ${k === "Catat" ? "fab" : ""}">${icon(k)}<span>${k === "Tabungan" ? "Goal" : k}</span></button>`)
         .join("");
       $("gear").innerHTML = icon("Atur");
@@ -1680,7 +1715,8 @@
         });
         say(kurang ? "Saldo bersih kurang " + rp(kurang) + " buat nutup semua." : "Semua sudah disisihkan.");
       } else if (a === "in" || a === "out") {
-        n = num("a-" + p.id);
+        n = angka("a-" + p.id);
+        if (!n && a !== "in" && b.dataset.n) n = Number(b.dataset.n);
         if (!n) return;
         if (a === "in" && n > bersih()) return say("Saldo bersih nggak cukup.");
         if (a === "out" && n > p.saved) return say("Melebihi isi pos.");
@@ -1732,7 +1768,8 @@
         $("baru").scrollIntoView();
         return;
       } else if (a === "inT" || a === "outT") {
-        n = num("a-" + pT.id);
+        n = angka("a-" + pT.id);
+        if (!n && a !== "inT" && b.dataset.n) n = Number(b.dataset.n);
         if (!n) return;
         if (a === "inT" && n > bersih()) return say("Saldo bersih nggak cukup.");
         if (a === "outT" && n > pT.saved) return say("Melebihi isi pos.");
