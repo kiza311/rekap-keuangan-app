@@ -76,7 +76,7 @@
     main {
       max-width: 480px;
       margin: 0 auto;
-      padding-block: 24px 120px;
+      padding-block: 24px 110px;
       padding-left: max(16px, env(safe-area-inset-left, 0px));
       padding-right: max(16px, env(safe-area-inset-right, 0px));
     }
@@ -449,12 +449,12 @@
       bottom: 0;
       display: grid;
       grid-template-columns: repeat(5, 1fr);
-      justify-content: center;
       background: var(--card);
       border-top: 1px solid var(--line);
-      padding: 8px 8px calc(8px + env(safe-area-inset-bottom, 0px));
+      padding: 8px 4px calc(8px + env(safe-area-inset-bottom, 0px));
       z-index: 30;
       box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.05);
+      align-items: end;
     }
 
     nav button {
@@ -468,33 +468,106 @@
       padding: 4px 0;
       font-size: 11px;
       box-shadow: none;
+      border-radius: 0;
     }
 
     nav button.sel {
       color: var(--acc);
     }
 
+    nav .fab {
+      position: relative;
+    }
+
     nav .fab .ic {
-      width: 48px;
-      height: 48px;
+      position: absolute;
+      top: -28px;
+      width: 52px;
+      height: 52px;
       padding: 0;
       border-radius: 50%;
       background: var(--acc);
       color: var(--on);
       display: grid;
       place-items: center;
-      transform: translateY(-16px);
       box-shadow: 0 6px 16px rgba(37, 99, 235, 0.4);
-    }
-
-    nav .fab span {
-      transform: translateY(-12px);
-      font-weight: 700;
+      border: 4px solid var(--card);
     }
 
     nav .fab .ic svg {
-      width: 24px;
-      height: 24px;
+      width: 26px;
+      height: 26px;
+    }
+
+    nav .fab span {
+      margin-top: 26px;
+      font-weight: 700;
+    }
+
+    /* Splash Screen Animation */
+    .intro {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      pointer-events: none;
+      background: #070b1f;
+      color: #f2f4ff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      clip-path: circle(150% at 50% 50%);
+      animation: open 0.7s 1.7s cubic-bezier(0.7, 0, 0.2, 1) forwards;
+    }
+
+    @keyframes open {
+      to {
+        clip-path: circle(0% at 50% 50%);
+        visibility: hidden;
+      }
+    }
+
+    .brand {
+      font: 700 34px/1.1 "Space Grotesk", sans-serif;
+      letter-spacing: -0.02em;
+    }
+
+    .init {
+      color: #bac1e3;
+    }
+
+    .piece {
+      animation: snap 0.7s cubic-bezier(0.3, 1.6, 0.5, 1) both;
+    }
+
+    @keyframes snap {
+      from {
+        opacity: 0;
+        translate: var(--dx) var(--dy);
+        rotate: 90deg;
+      }
+    }
+
+    .load {
+      width: 180px;
+      height: 6px;
+      border-radius: 3px;
+      background: #ff7a45;
+      transform-origin: left;
+      animation: fill 1.5s ease-in-out both;
+    }
+
+    @keyframes fill {
+      from {
+        transform: scaleX(0);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .intro {
+        display: none;
+      }
     }
 
     /* Forms & Inputs */
@@ -767,9 +840,97 @@
       stroke-linecap: round;
       stroke-linejoin: round;
     }
+
+    /* --- CUSTOM MODAL (POP-UP PREMIUM) --- */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(4px);
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+
+    .modal-overlay.show {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-content {
+      background: var(--card);
+      border-radius: 24px;
+      padding: 24px;
+      width: 100%;
+      max-width: 380px;
+      box-shadow: var(--shadow-lg);
+      transform: translateY(20px);
+      transition: transform 0.3s ease;
+    }
+
+    .modal-overlay.show .modal-content {
+      transform: translateY(0);
+    }
+
+    .modal-content h3 {
+      margin: 0 0 8px;
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .modal-desc {
+      color: var(--mut);
+      font-size: 13px;
+      margin-bottom: 20px;
+      display: block;
+    }
+
+    .modal-input {
+      width: 100%;
+      font-size: 28px;
+      font-weight: 700;
+      padding: 12px 0;
+      border: 0;
+      border-bottom: 2px solid var(--line);
+      background: transparent;
+      border-radius: 0;
+      margin-bottom: 24px;
+      color: var(--fg);
+    }
+
+    .modal-input:focus {
+      outline: none;
+      border-color: var(--acc);
+      background: transparent;
+      box-shadow: none;
+    }
+
+    .modal-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
   </style>
 </head>
 <body>
+  <!-- Splash Screen (Animasi Awal) -->
+  <div class="intro" id="intro" aria-hidden="true">
+    <svg width="120" height="120" viewBox="0 0 48 48" overflow="visible">
+      <rect class="piece" style="--dx:-60px;--dy:-60px" x="2" y="2" width="20" height="20" rx="3" fill="#4C66FF" />
+      <path class="piece" style="--dx:60px;--dy:-60px;animation-delay:.15s" d="M26 2H36A10 10 0 0 1 36 22H26Z" fill="#4C66FF" />
+      <rect class="piece" style="--dx:-60px;--dy:60px;animation-delay:.3s" x="2" y="26" width="20" height="20" rx="3" fill="#F2F4FF" />
+      <path class="piece" style="--dx:60px;--dy:60px;animation-delay:.45s" d="M26 26H36L46 46H26Z" fill="#FF7A45" />
+    </svg>
+    <div class="brand">rakitara</div>
+    <div class="init">initializing...</div>
+    <div class="load"></div>
+  </div>
+
   <main>
     <header>
       <div class="h-title">
@@ -790,6 +951,20 @@
   </main>
 
   <div id="msg" role="status"></div>
+
+  <!-- Custom Modal HTML -->
+  <div id="modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-content">
+      <h3 id="modal-title">Judul</h3>
+      <span id="modal-desc" class="modal-desc">Deskripsi</span>
+      <input id="modal-input" class="modal-input" type="text" inputmode="numeric" placeholder="Rp0">
+      <div class="modal-actions">
+        <button type="button" id="modal-cancel">Batal</button>
+        <button type="button" class="pri" id="modal-submit">Simpan</button>
+      </div>
+    </div>
+  </div>
+
   <nav id="nav"></nav>
 
   <script>
@@ -1116,6 +1291,48 @@
     const txRow = (x) =>
       `<div class="row"><span>${esc(x.c)}<br><span class="mut">${esc(x.g === "pindah" ? x.w + " ke " + x.to : x.w)}${x.note ? " · " + esc(x.note) : ""}</span></span><span><b>${x.g === "masuk" ? "+" : x.g === "pindah" ? "" : "-"}${rp(x.n)}</b> <button class="link bad" data-a="del" data-i="${x.id}" aria-label="Hapus ${esc(x.c)}">×</button></span></div>`;
 
+    /* --- LOGIKA CUSTOM MODAL --- */
+    let modalCallback = null;
+
+    function openModal(title, desc, defVal, cb) {
+      $("modal-title").textContent = title;
+      $("modal-desc").textContent = desc;
+      const inp = $("modal-input");
+      inp.value = defVal ? ribu(defVal) : "";
+      modalCallback = cb;
+      $("modal").classList.add("show");
+      setTimeout(() => inp.focus(), 100);
+    }
+
+    function closeModal() {
+      $("modal").classList.remove("show");
+      modalCallback = null;
+    }
+
+    $("modal-cancel").addEventListener("click", closeModal);
+
+    $("modal").addEventListener("click", (e) => {
+      if (e.target === $("modal")) closeModal();
+    });
+
+    $("modal-input").addEventListener("input", (e) => {
+      const d = e.target.value.replace(/\D/g, "").slice(0, 12);
+      e.target.value = d ? ribu(d) : "";
+    });
+
+    $("modal-input").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") $("modal-submit").click();
+      if (e.key === "Escape") closeModal();
+    });
+
+    $("modal-submit").addEventListener("click", () => {
+      if (modalCallback) {
+        const val = $("modal-input").value;
+        modalCallback(val);
+      }
+      closeModal();
+    });
+
     const V = {
       Mulai() {
         return (
@@ -1163,7 +1380,7 @@
           ${card("Dana Darurat", `
             <div class="amount" style="display:flex;justify-content:space-between;align-items:center;margin-top:0">
               <strong>${rp(S.darurat)}</strong>
-              <button class="link" data-a="setDarurat">Atur</button>
+              <button class="link" data-a="tab" data-t="Atur">Atur</button>
             </div>
             <div class="bar"><i style="width:${S.daruratTarget ? Math.min(100, (S.darurat / S.daruratTarget) * 100) : 0}%"></i></div>
             <div class="head mut"><span>Target: ${rp(S.daruratTarget)}</span><span>${S.daruratTarget ? Math.floor((S.darurat / S.daruratTarget) * 100) + "%" : "Belum diset"}</span></div>
@@ -1326,7 +1543,7 @@
       Atur() {
         return (
           card("Profil", `<label for="nm">Nama panggilan</label><input id="nm" maxlength="24" value="${esc(S.nama)}"><button class="wide" data-a="nama">Simpan nama</button>`) +
-          card("Dana Darurat", `<label for="dp">Rekomendasi potongan pemasukan (%)</label><input id="dp" type="number" min="0" max="100" value="${S.daruratPct}"><label for="dt">Target dana darurat (Rp)</label>${amt("dt", "0", "", S.daruratTarget)}<button class="pri wide" data-a="cfgDarurat">Simpan dana darurat</button><div class="row" style="margin-top:12px"><span>Saldo dana darurat</span><b>${rp(S.darurat)}</b></div><button class="link bad" data-a="tarikDarurat">Tarik semua dana darurat</button>`) +
+          card("Dana Darurat", `<p class="mut">Atur target dan saran potongan (tidak otomatis memotong saldo, hanya sebagai pengingat di Beranda).</p><label for="dp">Saran Potongan (%)</label><input id="dp" type="number" min="0" max="100" value="${S.daruratPct}"><label for="dt">Target Dana Darurat (Rp)</label>${amt("dt", "Target", "", S.daruratTarget)}<button class="wide" data-a="cfgDarurat">Simpan Pengaturan</button>`) +
           card("Cek saldo asli", `<select id="cw" aria-label="Dompet">${opts(WAL[0])}</select>${amt("cn", "Uang yang beneran ada (Rp)")}<button class="wide" data-a="cek">Cocokkan</button>`) +
           card("Peringatan boros", `<label for="lm">Batas pengeluaran per bulan (0 = tanpa batas)</label>${amt("lm", "0", "", S.limit)}<button class="wide" data-a="cfg">Simpan</button>`) +
           card("Cadangan data", `<p class="mut">Simpan teksnya di tempat aman, misalnya chat ke diri sendiri.</p><button class="wide" data-a="salin">Salin cadangan</button><textarea id="bk" rows="3" aria-label="Isi cadangan" style="width:100%;margin-top:8px" readonly hidden></textarea><details><summary>Pulihkan dari cadangan</summary><p class="mut">Data yang sekarang akan diganti.</p>${pulih()}</details>`) +
@@ -1476,28 +1693,30 @@
         }
         S.tx = S.tx.filter((y) => y !== x);
         say("Catatan dihapus.");
-      } else if (a === "setDarurat") {
-        tab = "Atur";
-        scrollTo(0, 0);
       } else if (a === "inD" || a === "outD") {
+        const isIn = a === "inD";
         const rec = Math.round(saran().masuk * (S.daruratPct / 100));
-        const promptMsg =
-          a === "inD"
-            ? `Mau isi dana darurat berapa? (Rekomendasi: ${rp(rec)})`
-            : `Mau tarik dana darurat berapa? (Maks: ${rp(S.darurat)})`;
-        const val = prompt(promptMsg, a === "inD" && rec > 0 ? String(rec) : "");
-        if (val === null) return;
-        n = Number(val.replace(/\D/g, ""));
-        if (!n) return say("Nominal tidak valid.");
-        if (a === "inD") {
-          if (n > danaBersih()) return say("Saldo bersih nggak cukup.");
-          S.darurat += n;
-          say("Dana darurat ditambah " + rp(n));
-        } else {
-          if (n > S.darurat) return say("Melebihi dana darurat.");
-          S.darurat -= n;
-          say("Dana darurat ditarik " + rp(n));
-        }
+        const defaultVal = isIn && rec > 0 ? rec : "";
+        openModal(
+          isIn ? "Isi Dana Darurat" : "Tarik Dana Darurat",
+          isIn ? `Saran: ${rp(rec)} (${S.daruratPct}%)` : `Maksimal: ${rp(S.darurat)}`,
+          defaultVal,
+          (val) => {
+            const amount = Number(val.replace(/\D/g, ""));
+            if (!amount) return say("Nominal tidak valid.");
+            if (isIn) {
+              if (amount > danaBersih()) return say("Saldo bersih nggak cukup.");
+              S.darurat += amount;
+              say("Dana darurat ditambah " + rp(amount));
+            } else {
+              if (amount > S.darurat) return say("Melebihi dana darurat.");
+              S.darurat -= amount;
+              say("Dana darurat ditarik " + rp(amount));
+            }
+            draw();
+          }
+        );
+        return;
       } else if (a === "in" || a === "out") {
         n = $("a-" + p.id) ? angka("a-" + p.id) : 0;
         if (!n && b.dataset.n) n = Number(b.dataset.n);
